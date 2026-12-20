@@ -1,10 +1,14 @@
 {
-  "name": "RUN LIKE A PRO \u2014 Coman 90",
+  "name": "RUN LIKE A PRO",
   "short_name": "RUN LIKE A PRO",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#05070d",
-  "theme_color": "#05070d",
-  "description": "A 90-minute match-clock running session inspired by Kingsley Coman's recorded movement."
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "description": "90-minute football movement training inspired by professional match tracking.",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
 }

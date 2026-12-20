@@ -1,101 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05070d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="RUN LIKE A PRO">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>RUN LIKE A PRO — Coman 90</title>
+<title>RUN LIKE A PRO — Beta 05</title>
 <style>
-:root{--bg:#05070d;--panel:#0d1422;--blue:#18a8ff;--cyan:#6ce5ff;--muted:#8b9bb0;--white:#f4f8ff;--line:#1c2a40}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#102a47 0%,var(--bg) 55%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-.wrap{max-width:760px;margin:auto;padding:22px 16px 40px}.brand{font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--cyan)}h1{font-size:clamp(28px,7vw,44px);line-height:1;margin:12px 0 8px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:14px;line-height:1.5}.pill{display:inline-block;border:1px solid #24537b;border-radius:99px;padding:6px 10px;color:#a9ddff;font-size:11px;font-weight:800;letter-spacing:.08em;margin:10px 0}
-.panel{background:linear-gradient(145deg,#111d30,#09111d);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 14px 40px #0005}
-.kicker{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:800}.clock{font-size:clamp(54px,15vw,88px);font-weight:900;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:4px 0;color:white}.status{font-size:clamp(23px,6vw,32px);font-weight:900;color:var(--cyan);margin:0 0 5px}.cue{font-size:16px;line-height:1.45;color:#dce9f7;min-height:46px}.bar{height:9px;background:#1a2a3d;border-radius:20px;overflow:hidden;margin:16px 0 8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#0878db,#63e1ff);transition:width .3s}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:12px;padding:13px 17px;font-weight:850;font-size:14px;cursor:pointer;background:var(--blue);color:#00101c}button.secondary{background:#17263a;color:#d8eaff;border:1px solid #29415d}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#091321;border:1px solid var(--line);padding:12px;border-radius:13px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}.timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}.tick{height:13px;border-radius:3px;background:#223247}.tick.walk{background:#6e9a77}.tick.jog{background:#2388bd}.tick.run{background:#e5a33a}.tick.gap{background:#465064}.tick.cool{background:#465064;opacity:.65}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.note{font-size:12px;line-height:1.55;color:var(--muted)}.next{font-size:14px;color:#cfe8ff;margin-top:8px}a{color:var(--cyan)}@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:repeat(9,1fr)}}
-</style></head>
-<body><main class="wrap">
-<div class="brand">RUN LIKE A PRO</div>
-<h1>RUN THE MATCH.<br><span style="color:var(--blue)">FEEL THE GAME.</span></h1>
-<div class="sub">A 90-minute match-clock session inspired by Kingsley Coman’s recorded movement against 1. FC Köln, 27 May 2023.</div>
-<div class="pill">COMAN MATCH PROFILE · PROTOTYPE 04</div>
-<section class="panel">
- <div class="kicker">MATCH CLOCK</div>
- <div class="clock" id="clock">00:00</div>
- <div class="status" id="phase">READY</div>
- <div class="cue" id="cue">Start when you're warmed up. Follow the spoken prompts and use effort levels appropriate to your fitness.</div>
- <div class="bar"><div class="fill" id="fill"></div></div>
- <div class="meta"><span id="minuteLabel">Minute 0 of 90</span><span id="remaining">90:00 remaining</span></div>
- <div class="buttons">
-  <button id="start">START SESSION</button><button class="secondary" id="pause" disabled>PAUSE</button><button class="secondary" id="reset">RESET</button><button class="secondary" id="voice">VOICE: ON</button>
- </div>
- <div class="next" id="nextCue">Next: warm-up jog</div>
+:root{--bg:#080d18;--panel:#111b2b;--panel2:#172438;--blue:#39a5ff;--cyan:#62d7ff;--muted:#9aabc1;--white:#f5f8ff;--line:#263750;--green:#55dfa2;--orange:#ffbd59}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13233b 0,#080d18 48%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);max-width:760px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 12px}.brand{font-weight:900;letter-spacing:1.6px;font-size:15px}.brand span{color:var(--blue)}.tag{font-size:10px;color:var(--green);border:1px solid #28634f;padding:5px 8px;border-radius:20px}
+h1{font-size:27px;line-height:1.05;margin:10px 0 5px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;margin-bottom:17px}
+.nav{display:flex;gap:7px;overflow:auto;margin:15px 0}.nav button{white-space:nowrap;background:#101a29;border:1px solid var(--line);color:var(--muted);padding:10px 13px;border-radius:12px;font-weight:700}.nav button.active{background:#123052;color:#fff;border-color:#287fc2}
+.panel{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 12px 30px #0003}
+.eyebrow{font-size:10px;letter-spacing:1.3px;color:var(--muted);font-weight:800}.clock{font-size:54px;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:5px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:11px;background:#152a41;color:var(--cyan);border-radius:30px;padding:6px 10px}
+button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(90deg,#1685df,#42b9ff);color:#001326;font-weight:900;font-size:15px;margin-top:10px}button.secondary{border:1px solid #36516f;background:#142238;color:#fff;border-radius:11px;padding:10px 13px;font-weight:700}
+.progress{height:7px;background:#26364b;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:linear-gradient(90deg,#1685df,#64d9ff);width:0%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{background:#101b2b;border:1px solid #25364c;border-radius:14px;padding:13px;min-height:85px}.metric strong{display:block;font-size:23px;color:var(--blue);font-variant-numeric:tabular-nums}.metric small{font-size:10px;letter-spacing:.7px;color:var(--muted);font-weight:800}
+.sectiontitle{font-size:16px;font-weight:850;margin:4px 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.coach{font-size:23px;font-weight:850;margin:6px 0}.timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px}.minute{height:12px;border-radius:3px;background:#26364b}.minute.jog{background:#3189c8}.minute.run{background:#f3a83e}.minute.walk{background:#5cbd91}.minute.gap{background:#4a5260}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:9px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.chart{width:100%;height:120px;display:block;background:#0c1625;border-radius:12px}.notice{border-left:3px solid var(--orange);padding:9px 11px;background:#251f16;color:#f6d7a1;border-radius:7px;font-size:11px;line-height:1.45;margin-top:12px}
+.hidden{display:none!important}.footer{color:#71839b;font-size:10px;text-align:center;padding:16px 5px 25px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.clock{font-size:64px}}
+</style>
+</head>
+<body>
+<header><div class="brand">RUN LIKE <span>A PRO</span></div><div class="tag">BETA 05 · MATCH MODE</div></header>
+<h1>DON'T JUST WATCH THE LEGENDS.<br><span style="color:var(--blue)">RUN LIKE THEM.</span></h1>
+<div class="sub">A 90-minute football movement session inspired by Kingsley Coman.</div>
+<div class="nav">
+<button class="active" data-tab="session">Session</button><button data-tab="performance">Match performance</button><button data-tab="report">My report</button>
+</div>
+<section id="session">
+<div class="panel">
+<div class="row"><div class="eyebrow">MATCH CLOCK</div><div class="pill" id="gpsState">GPS not started</div></div>
+<div class="clock" id="clock">00:00</div>
+<div class="row"><div class="muted">90-minute session</div><div class="muted" id="minuteLabel">Ready when you are</div></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="eyebrow">NEXT MOVEMENT CUE</div><div class="coach" id="cue">Ready to begin</div>
+<div class="muted" id="cueDetail">Allow location access for live running statistics. Use a safe, open route.</div>
+<button class="primary" id="startBtn">START SESSION & ENABLE GPS</button>
+<div class="row" style="margin-top:9px"><button class="secondary" id="pauseBtn">Pause</button><button class="secondary" id="stopBtn">Finish session</button><button class="secondary" id="voiceBtn">Test voice</button></div>
+<div class="notice">GPS needs location permission and works best outdoors. Keep your phone secure while running. Voice playback and GPS in the background depend on your iPhone/browser settings.</div>
+</div>
+<div class="panel"><div class="sectiontitle">LIVE SESSION STATS</div><div class="grid">
+<div class="metric"><strong id="distance">0.00 km</strong><small>DISTANCE</small></div>
+<div class="metric"><strong id="speed">0.0</strong><small>CURRENT SPEED · KM/H</small></div>
+<div class="metric"><strong id="maxSpeed">0.0</strong><small>TOP SPEED · KM/H</small></div>
+<div class="metric"><strong id="sprintDistance">0 m</strong><small>SPRINT DISTANCE</small></div>
+<div class="metric"><strong id="sprints">0</strong><small>SPRINT BOUTS</small></div>
+<div class="metric"><strong id="highDistance">0 m</strong><small>HIGH-SPEED DISTANCE</small></div>
+</div></div>
 </section>
-<section class="panel">
- <div class="kicker">SESSION SNAPSHOT</div>
- <div class="grid">
-  <div class="stat"><strong>70 min</strong><span>Coman played</span></div>
-  <div class="stat"><strong>90 min</strong><span>Full session clock</span></div>
-  <div class="stat"><strong>20 min</strong><span>Finish & recovery block*</span></div>
- </div>
- <p class="note">*The match report records Coman being substituted around the 70th minute. His usable movement data runs to about 72:18; minutes 73–90 are a newly designed cool-down/recovery finish, not Coman tracking.</p>
+<section id="performance" class="hidden">
+<div class="panel">
+<div class="eyebrow">PRO PLAYER · REFERENCE MATCH</div><div class="sectiontitle">KINGSLEY COMAN</div><div class="muted">1. FC Köln 1–2 FC Bayern München · 27 May 2023</div>
+<div class="grid" style="margin-top:13px">
+<div class="metric"><strong>8.61 km</strong><small>TOTAL DISTANCE</small></div><div class="metric"><strong>31.12</strong><small>TOP SPEED · KM/H</small></div><div class="metric"><strong>338 m</strong><small>SPRINT DISTANCE</small></div><div class="metric"><strong>23</strong><small>SPRINT BOUTS</small></div><div class="metric"><strong>924 m</strong><small>HIGH-SPEED DISTANCE</small></div><div class="metric"><strong>44 sec</strong><small>SPRINT TIME</small></div><div class="metric"><strong>2,746</strong><small>ACCELERATION SAMPLES*</small></div><div class="metric"><strong>2,998</strong><small>DECELERATION SAMPLES*</small></div><div class="metric"><strong>108,452</strong><small>VALID TRACKING SAMPLES</small></div>
+</div>
+<div class="notice">These are figures from the single-match tracking analysis used for this prototype. Acceleration/deceleration figures are samples, not separate real-world events. Professional top speed is a reference, not a target for your workout.</div>
+</div>
+<div class="panel"><div class="sectiontitle">MOVEMENT PROFILE · 90 MINUTES</div><div class="muted">Minute-by-minute dominant movement from available Coman tracking data. Final recovery segment is an app-designed cooldown, not player tracking.</div><div id="proTimeline" class="timeline"></div><div class="legend"><span><i class="dot" style="background:#3189c8"></i>Jog</span><span><i class="dot" style="background:#f3a83e"></i>Run</span><span><i class="dot" style="background:#5cbd91"></i>Walk</span><span><i class="dot" style="background:#4a5260"></i>Recovery / unavailable</span></div></div>
 </section>
-<section class="panel">
- <div class="kicker">MATCH MOVEMENT MAP</div>
- <div class="timeline" id="timeline"></div>
- <div class="legend"><span><i class="dot" style="background:#6e9a77"></i>Walk</span><span><i class="dot" style="background:#2388bd"></i>Jog</span><span><i class="dot" style="background:#e5a33a"></i>Run</span><span><i class="dot" style="background:#465064"></i>Recovery / no usable data</span></div>
- <p class="note">Each recorded minute is labelled by its dominant movement category from the compact Colab export. It does not preserve the exact second-by-second sequence or every sprint. Minute 70–72 is partial/uncertain; the final 17 minutes have no usable Coman speed data.</p>
-</section>
-<section class="panel">
- <div class="kicker">HOW TO TRAIN WITH THIS</div>
- <p class="note"><b style="color:#eaf5ff">Walk</b> = easy recovery. <b style="color:#eaf5ff">Jog</b> = comfortable, controlled pace. <b style="color:#eaf5ff">Run</b> = a quicker but sustainable effort, not an all-out sprint. These are effort cues, not Coman’s km/h targets. Reduce intensity or stop if you feel pain, dizziness, chest discomfort or unusual breathlessness.</p>
- <p class="note">The app uses your phone’s speech synthesis for headphone prompts while the page is open. Keep the screen awake and test audio before starting. This prototype does not guarantee background/locked-screen coaching or reliable GPS tracking.</p>
-</section>
-<footer class="note">Source profile: user-run IDSSE/Sportec tracking analysis for Köln vs Bayern, 27 May 2023. Match movement figures and classifications are provisional analysis, not official player performance metrics.</footer>
-</main>
+<section id="report" class="hidden">
+<div class="panel"><div class="sectiontitle">MY SESSION REPORT</div><div class="muted">Your personal GPS totals from this session. Finish a session to save the summary on this device.</div><div class="grid" style="margin-top:12px">
+<div class="metric"><strong id="rDistance">0.00 km</strong><small>DISTANCE</small></div><div class="metric"><strong id="rTop">0.0</strong><small>TOP SPEED · KM/H</small></div><div class="metric"><strong id="rSprint">0 m</strong><small>SPRINT DISTANCE</small></div><div class="metric"><strong id="rBouts">0</strong><small>SPRINT BOUTS</small></div><div class="metric"><strong id="rHigh">0 m</strong><small>HIGH-SPEED DISTANCE</small></div><div class="metric"><strong id="rDuration">00:00</strong><small>SESSION TIME</small></div></div>
+<div class="sectiontitle" style="margin-top:18px">SPEED TRACE</div><svg id="speedChart" class="chart" viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0 100 H320" stroke="#34445b" fill="none"/><text x="12" y="60" fill="#9aabc1" font-size="11">Your speed data will appear here.</text></svg>
+<button class="secondary" style="width:100%;margin-top:12px" id="resetBtn">Reset this session</button>
+</div></section>
+<div class="footer">RUN LIKE A PRO · Prototype · GPS readings are estimates and may vary with device, signal and conditions.</div>
 <script>
-const labels = ["Jog","Jog","Jog","Run","Jog","Jog","Run","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Run","Jog","Jog","Run","Jog","Jog","Jog","Jog","Walk","Jog","Jog","Jog","Walk","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Run","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Run","Jog","Run","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Run","Walk","Jog","Jog","Run","Jog","Jog","Jog","Jog","Jog","Jog","Jog","Jog"];
-const prompts = {
- Walk:["WALK","Ease off. Walk tall, breathe steadily and recover."],
- Jog:["JOG","Settle into a comfortable, controlled jog. Keep your shoulders relaxed."],
- Run:["RUN","Build to a quicker, controlled run. Stay smooth; this is not an all-out sprint."],
- Gap:["RECOVERY","Coman’s usable tracking is no longer available. Move easily and recover."],
- Cool:["COOL DOWN","Ease to a walk. Let your breathing settle; no hard efforts."]
-};
-let elapsed=0, running=false, timer=null, voiceOn=true, wakeLock=null;
+const profile = ["jog","jog","jog","run","jog","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","jog","run","jog","jog","jog","jog","walk","jog","jog","jog","walk","jog","jog","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","run","walk","jog","jog","run","jog","jog","jog","jog","jog"];
+const labels={jog:"JOG",run:"CONTROLLED RUN",walk:"WALK / RECOVER",recovery:"RECOVERY"};
+let elapsed=0, timer=null, watch=null, lastPos=null, totalM=0, maxKmh=0, sprintM=0, highM=0, bouts=0, inSprint=false, lastSpeed=0, accelCount=0,decelCount=0, speeds=[], active=false, paused=false;
 const $=id=>document.getElementById(id);
-function typeAt(m){ if(m<70) return labels[m]||"Jog"; if(m<=72) return "Gap"; return "Cool"; }
-function promptFor(m){let t=typeAt(m);return prompts[t]||prompts.Jog;}
-function speak(text){if(!voiceOn||!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=.96;u.pitch=1; speechSynthesis.speak(u);}
-function render(){
- const m=Math.floor(elapsed/60),s=elapsed%60,sec=String(s).padStart(2,'0');
- $('clock').textContent=String(m).padStart(2,'0')+':'+sec;
- $('minuteLabel').textContent='Minute '+Math.min(m,90)+' of 90';
- $('remaining').textContent=Math.floor((5400-elapsed)/60)+':'+String((5400-elapsed)%60).padStart(2,'0')+' remaining';
- $('fill').style.width=(elapsed/5400*100)+'%';
- let [name,desc]=promptFor(Math.min(m,89));
- $('phase').textContent=elapsed>=5400?'SESSION COMPLETE':name;
- $('cue').textContent=elapsed>=5400?'Full session complete. Walk gently and rehydrate.':desc;
- $('start').disabled=running||elapsed>=5400;$('pause').disabled=!running;
- $('start').textContent=elapsed?'RESUME':'START SESSION';
- let nm=Math.min(m+1,89),[nn,nd]=promptFor(nm);
- $('nextCue').textContent=elapsed>=5400?'Finished.':('Next: '+nn.toLowerCase()+' — '+nd);
-}
-async function requestWakeLock(){
- try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); }
- catch(e) { /* Browser/device may not support wake lock; keep screen awake manually. */ }
-}
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && running) requestWakeLock(); });
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-function tick(){if(!running)return;let old=Math.floor(elapsed/60);elapsed=Math.min(5400,elapsed+1);let now=Math.floor(elapsed/60);if(now!==old&&elapsed<5400){let [n,d]=promptFor(now);speak(n+'. '+d);}if(elapsed>=5400){running=false;clearInterval(timer);timer=null;speak('Session complete. Walk gently and recover.');}render();}
-$('start').onclick=()=>{if(elapsed>=5400)return;running=true;requestWakeLock();if(timer)clearInterval(timer);timer=setInterval(tick,1000);if(elapsed===0){speak('Session started. Begin with a comfortable jog.');}render();};
-$('pause').onclick=()=>{running=false;if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}if(timer)clearInterval(timer);timer=null;speechSynthesis?.cancel?.();render();};
-$('reset').onclick=()=>{running=false;if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}if(timer)clearInterval(timer);timer=null;elapsed=0;if('speechSynthesis'in window)speechSynthesis.cancel();render();};
-$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent='VOICE: '+(voiceOn?'ON':'OFF');if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel();};
-const tl=$('timeline');for(let i=0;i<90;i++){let d=document.createElement('div');d.className='tick '+(i<70?labels[i].toLowerCase():i<=72?'gap':'cool');d.title='Minute '+i+': '+(i<70?labels[i]:i<=72?'Partial / uncertain tracking':'Designed recovery finish');tl.appendChild(d);}
-render();
-</script></body></html>
+function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
+function drawTimeline(){let el=$('proTimeline');profile.concat(Array(20).fill('recovery')).forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+(v==='recovery'?'Designed recovery':labels[v]);el.appendChild(d)})}
+drawTimeline();
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));['session','performance','report'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab))});
+function speak(t){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=.94;u.pitch=1;window.speechSynthesis.speak(u)}
+function updateCue(){let m=Math.floor(elapsed/60);let v=m<70?profile[m]:(m<=72?'recovery':'recovery');let cue=m<70?labels[v]:'COOLDOWN / RECOVERY';$('cue').textContent=cue;$('minuteLabel').textContent='Minute '+Math.min(m+1,90)+' of 90';$('cueDetail').textContent=m<70?'Follow the movement cue at a controlled, sustainable effort. This is a minute-level reconstruction, not exact second-by-second match movement.':'Ease down, walk comfortably and focus on recovery. This final segment is designed by the app.'}
+function render(){ $('clock').textContent=fmt(elapsed);$('bar').style.width=Math.min(100,elapsed/5400*100)+'%';updateCue();$('distance').textContent=(totalM/1000).toFixed(2)+' km';$('speed').textContent=(lastSpeed).toFixed(1);$('maxSpeed').textContent=maxKmh.toFixed(1);$('sprintDistance').textContent=Math.round(sprintM)+' m';$('sprints').textContent=bouts;$('highDistance').textContent=Math.round(highM)+' m';}
+function startClock(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(active&&!paused){elapsed++;if(elapsed%60===0){updateCue();let m=Math.floor(elapsed/60)-1;let v=m<70?profile[m]:'recovery';speak(m<70?(v==='run'?'Increase to a controlled run.':v==='walk'?'Walk and recover.':'Jog at a comfortable pace.'):'Ease down and recover.')}}render();},1000)}
+function gpsStart(){if(!navigator.geolocation){$('gpsState').textContent='GPS unavailable';return} $('gpsState').textContent='Requesting location…';watch=navigator.geolocation.watchPosition(pos=>{const c=pos.coords;let kmh=c.speed!=null&&c.speed>=0?c.speed*3.6:0;if(lastPos && active && !paused){let dt=(pos.timestamp-lastPos.t)/1000;let d=haversine(lastPos.lat,lastPos.lon,c.latitude,c.longitude);if(dt>0&&dt<15&&d<100){totalM+=d;if(kmh>=19.8)highM+=d;if(kmh>=25){sprintM+=d;if(!inSprint){bouts++;inSprint=true}}else inSprint=false;if(kmh-lastSpeed>2.5)accelCount++;if(lastSpeed-kmh>2.5)decelCount++}}lastPos={lat:c.latitude,lon:c.longitude,t:pos.timestamp};lastSpeed=kmh;maxKmh=Math.max(maxKmh,kmh);if(speeds.length<1200)speeds.push(kmh);$('gpsState').textContent='GPS active';render();},e=>{$('gpsState').textContent=e.code===1?'Location permission denied':'GPS signal unavailable';$('cueDetail').textContent='Session clock can still run, but live distance and speed require location permission.';},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})}
+function haversine(a,b,c,d){const R=6371000,rad=x=>x*Math.PI/180;let x=rad(c-a),y=rad(d-b);let z=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(z))}
+$('startBtn').onclick=()=>{if(active)return;active=true;paused=false;gpsStart();startClock();$('startBtn').textContent='SESSION RUNNING';speak('RUN LIKE A PRO. Session started. Begin with a comfortable jog.');};
+$('pauseBtn').onclick=()=>{if(!active)return;paused=!paused;$('pauseBtn').textContent=paused?'Resume':'Pause';if(paused&&window.speechSynthesis)window.speechSynthesis.pause();else if(window.speechSynthesis)window.speechSynthesis.resume()};
+$('stopBtn').onclick=()=>{active=false;paused=false;if(timer)clearInterval(timer);if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;if(window.speechSynthesis)window.speechSynthesis.cancel();$('startBtn').textContent='SESSION FINISHED';$('gpsState').textContent='Session finished';makeReport();};
+$('voiceBtn').onclick=()=>speak('Voice test. RUN LIKE A PRO. Keep a steady pace and stay in control.');
+function makeReport(){$('rDistance').textContent=(totalM/1000).toFixed(2)+' km';$('rTop').textContent=maxKmh.toFixed(1);$('rSprint').textContent=Math.round(sprintM)+' m';$('rBouts').textContent=bouts;$('rHigh').textContent=Math.round(highM)+' m';$('rDuration').textContent=fmt(elapsed);let svg=$('speedChart');svg.innerHTML='<path d="M0 100 H320" stroke="#34445b" fill="none"/>';if(speeds.length>1){let max=Math.max(5,...speeds);let pts=speeds.map((v,i)=>`${i/(speeds.length-1)*320},${105-v/max*95}`).join(' ');svg.innerHTML+=`<polyline points="${pts}" fill="none" stroke="#39a5ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`}}
+$('resetBtn').onclick=()=>{elapsed=0;totalM=0;maxKmh=0;sprintM=0;highM=0;bouts=0;lastSpeed=0;lastPos=null;inSprint=false;speeds=[];active=false;paused=false;if(timer)clearInterval(timer);if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;$('startBtn').textContent='START SESSION & ENABLE GPS';$('gpsState').textContent='GPS not started';render();makeReport()};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();makeReport();
+</script>
+</body></html>

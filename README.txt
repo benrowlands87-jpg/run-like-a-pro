@@ -1,19 +1,5 @@
-RUN LIKE A PRO — Coman 90 (PWA prototype)
-
-FILES
-- index.html: app
-- manifest.webmanifest: install metadata
-- sw.js: offline app-shell cache
-- icon-192.png / icon-512.png: app icons
-
-INSTALLATION
-This folder must be hosted on an HTTPS website before it can be installed as a web app.
-On iPhone: open the HTTPS address in Safari, tap Share, then Add to Home Screen.
-
-IMPORTANT LIMITATIONS
-- This is a prototype, not an App Store app.
-- The 0–69 minute labels use the minute-level dominant movement categories extracted from the user's Coman analysis.
-- Minute 70–72 is marked as uncertain/partial; 73–90 is a designed recovery finish, not Coman tracking.
-- Speech prompts are best-effort while the app is active. iOS may suspend web apps or speech when locked/backgrounded. Do not rely on it for guaranteed headphone coaching with the screen locked.
-- A screen wake lock is requested where the browser supports it; iOS support varies. Keep the screen awake during sessions unless tested on the target device.
-- GPS tracking is not included in this build.
+RUN LIKE A PRO — Beta 05
+Upload the contents of this folder to the ROOT of your existing GitHub Pages repository, replacing the old index.html, manifest.webmanifest, sw.js and icons.
+Features: 90-minute Coman-inspired movement profile, reference match performance dashboard, GPS-based distance/speed estimates, sprint/high-speed totals, spoken cues and personal session report.
+Important: GPS depends on browser permission, device sensor accuracy and a secure HTTPS origin. iOS may suspend GPS/voice when the app is backgrounded or the phone is locked. This is a prototype, not a medical or professional coaching device.
+The Coman reference metrics are from the user's prior single-match analysis; minute-level profile cues are approximate. Minutes 70–72 are uncertain/partial; final recovery segment is app-designed.
