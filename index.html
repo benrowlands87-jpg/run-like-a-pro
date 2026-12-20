@@ -28,24 +28,26 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 .pro-match{font-size:13px;font-weight:800;color:#e3f2ff;margin-top:13px}
 .pro-meta{font-size:11px;color:#b9cce1;margin-top:4px}
 .pro-promise{font-size:13px;line-height:1.4;color:#dcecff;font-weight:750;margin-top:15px;padding-top:12px;border-top:1px solid #ffffff25}
-.hidden{display:none!important}.footer{color:#71839b;font-size:10px;text-align:center;padding:16px 5px 25px}
+.home-hero{position:relative;overflow:hidden;margin:8px 0 20px;padding:25px 19px 20px;border:1px solid #287fc2;border-radius:23px;background:radial-gradient(circle at 92% 8%,#1767a8 0,#12365d 27%,#0d1b2e 66%,#091321 100%);box-shadow:0 18px 38px #0006}.home-hero h1{font-size:clamp(30px,8vw,46px);line-height:.98;letter-spacing:-1.8px;margin:17px 0 11px;font-weight:1000}.home-hero h1 span{color:#62d7ff}.home-hero p{max-width:490px;color:#d0e1f4;font-size:13px;line-height:1.5;margin:0}.home-hero-foot{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.home-hero-foot span,.option-tags span{font-size:9px;letter-spacing:.7px;font-weight:900;padding:7px 8px;border-radius:7px;background:#ffffff12;border:1px solid #ffffff20;color:#bfe8ff}.home-heading{margin:3px 2px 10px}.home-options{display:grid;grid-template-columns:1fr;gap:11px}.home-option{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px #0003}.home-option.featured{border-color:#287fc2;background:linear-gradient(145deg,#15385a,#101c2d)}.option-top{display:flex;justify-content:space-between;align-items:center}.option-label{font-size:9px;letter-spacing:1.3px;font-weight:950;color:#83d8ff}.option-number{font-size:12px;color:#6f88a5;font-weight:900}.option-name{font-size:39px;line-height:.9;letter-spacing:-1.7px;font-weight:1000;margin:17px 0 8px}.option-name.compact{font-size:31px}.option-meta{font-size:11px;color:#9fb5ce;font-weight:750}.home-option p{font-size:12px;line-height:1.5;color:#c5d4e5;min-height:52px;margin:12px 0}.option-tags{display:flex;gap:6px;flex-wrap:wrap}.home-action{width:100%;margin-top:5px}.home-bottom{margin:12px 0}.home-report{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:#111d2e;border:1px solid #2a405a;border-radius:15px;padding:15px;color:#fff}.home-report b{display:block;font-size:12px;letter-spacing:.5px}.home-report small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.home-report>span:last-child{font-size:25px;color:#62d7ff}@media(min-width:560px){.home-options{grid-template-columns:repeat(2,minmax(0,1fr))}.home-option.featured{grid-column:span 2}.home-option.featured .option-name{font-size:48px}}.hidden{display:none!important}.footer{color:#71839b;font-size:10px;text-align:center;padding:16px 5px 25px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.clock{font-size:64px}}
 </style>
 </head>
 <body>
 <header><div class="brand">RUN LIKE <span>A PRO</span></div><div class="tag">COMAN + MUKIELE · PLAYER PROFILES</div></header>
-<section class="pro-hero" aria-label="Your selected professional player">
-<div class="pro-kicker">TODAY'S PRO PLAYER</div>
-<div class="pro-question">YOU'RE RUNNING LIKE</div>
-<div class="pro-name">COMAN.</div>
-<div class="pro-edition">KINGSLEY COMAN · BAYERN MUNICH</div>
-<div class="pro-match">1. FC KÖLN 1–2 FC BAYERN MÜNCHEN</div>
-<div class="pro-meta">27 MAY 2023 · FULL 90-MINUTE SESSION</div>
-<div class="pro-promise">FOLLOW KINGSLEY COMAN'S MATCH MOVEMENT PATTERN — JOG, RUN, RECOVER AND BUILD YOUR OWN MATCH REPORT.</div>
-</section>
 <div class="nav">
-<button class="active" data-tab="session">Session</button><button data-tab="performance">Match performance</button><button data-tab="report">My report</button>
+<button class="active" data-tab="home">Home</button><button data-tab="session">Session</button><button data-tab="performance">Player stats</button><button data-tab="report">My report</button>
 </div>
+<section id="home">
+<div class="home-hero"><div class="pro-kicker">YOUR FOOTBALL FITNESS EXPERIENCE</div><h1>DON'T JUST WATCH THE LEGENDS.<br><span>RUN LIKE THEM.</span></h1><p>Train with a professional match-inspired session, explore player performance and track your own numbers.</p><div class="home-hero-foot"><span>90-MINUTE MATCH FORMAT</span><span>GPS · LIVE COACHING · STATS</span></div></div>
+<div class="home-heading"><div class="eyebrow">CHOOSE YOUR EXPERIENCE</div><div class="sectiontitle">What do you want to do?</div></div>
+<div class="home-options">
+<article class="home-option featured"><div class="option-top"><span class="option-label">TRAIN NOW</span><span class="option-number">01</span></div><div class="option-name">KINGSLEY<br>COMAN</div><div class="option-meta">Bayern Munich · Match movement session</div><p>Follow the available minute-by-minute movement pattern from Coman's match against Köln, with spoken cues and your own GPS stats.</p><div class="option-tags"><span>90 MINUTES</span><span>GPS TRACKING</span><span>VOICE COACH</span></div><button class="primary" id="homeStartBtn">START COMAN SESSION</button></article>
+<article class="home-option"><div class="option-top"><span class="option-label">SUNDERLAND LEGEND</span><span class="option-number">02</span></div><div class="option-name compact">KEVIN<br>PHILLIPS</div><div class="option-meta">Sunderland · 1997–2003</div><p>Explore career records and his extraordinary Golden Boot season.</p><button class="secondary home-action" data-profile="kevinPhillipsProfile">VIEW PLAYER STATS</button></article>
+<article class="home-option"><div class="option-top"><span class="option-label">PLAYER PROFILE</span><span class="option-number">03</span></div><div class="option-name compact">NORDI<br>MUKIELE</div><div class="option-meta">Sunderland · 2026/27 profile</div><p>Explore the published season and featured-match performance figures.</p><button class="secondary home-action" data-profile="mukieleProfile">VIEW PLAYER STATS</button></article>
+</div>
+<div class="home-bottom"><button class="home-report" id="homeReportBtn"><span><b>MY PERFORMANCE REPORT</b><small>Review your GPS distance, speed and sprint data</small></span><span>›</span></button></div>
+<div class="notice">Coman is currently the only player with a movement-based training session in this prototype. Kevin Phillips and Nordi Mukiele are profile/stat options, not playable training sessions. Professional figures are references, not targets.</div>
+</section>
 <section id="session">
 <div class="panel">
 <div class="row"><div class="eyebrow">MATCH CLOCK</div><div class="pill" id="gpsState">GPS not started</div></div>
@@ -136,7 +138,7 @@ const $=id=>document.getElementById(id);
 function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
 function drawTimeline(){let el=$('proTimeline');profile.concat(Array(20).fill('recovery')).forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+(v==='recovery'?'Designed recovery':labels[v]);el.appendChild(d)})}
 drawTimeline();
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));['session','performance','report'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab))});
+function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('homeStartBtn').onclick=()=>{showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');document.querySelectorAll('.home-action').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
 function speak(t){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=.94;u.pitch=1;window.speechSynthesis.speak(u)}
 function updateCue(){let m=Math.floor(elapsed/60);let v=m<70?profile[m]:(m<=72?'recovery':'recovery');let cue=m<70?labels[v]:'COOLDOWN / RECOVERY';$('cue').textContent=cue;$('minuteLabel').textContent='Minute '+Math.min(m+1,90)+' of 90';$('cueDetail').textContent=m<70?'Follow the movement cue at a controlled, sustainable effort. This is a minute-level reconstruction, not exact second-by-second match movement.':'Ease down, walk comfortably and focus on recovery. This final segment is designed by the app.'}
 function render(){ $('clock').textContent=fmt(elapsed);$('bar').style.width=Math.min(100,elapsed/5400*100)+'%';updateCue();$('distance').textContent=(totalM/1000).toFixed(2)+' km';$('speed').textContent=(lastSpeed).toFixed(1);$('maxSpeed').textContent=maxKmh.toFixed(1);$('sprintDistance').textContent=Math.round(sprintM)+' m';$('sprints').textContent=bouts;$('highDistance').textContent=Math.round(highM)+' m';}
@@ -150,6 +152,6 @@ $('voiceBtn').onclick=()=>speak('Voice test. RUN LIKE A PRO. Keep a steady pace 
 function makeReport(){$('rDistance').textContent=(totalM/1000).toFixed(2)+' km';$('rTop').textContent=maxKmh.toFixed(1);$('rSprint').textContent=Math.round(sprintM)+' m';$('rBouts').textContent=bouts;$('rHigh').textContent=Math.round(highM)+' m';$('rDuration').textContent=fmt(elapsed);let svg=$('speedChart');svg.innerHTML='<path d="M0 100 H320" stroke="#34445b" fill="none"/>';if(speeds.length>1){let max=Math.max(5,...speeds);let pts=speeds.map((v,i)=>`${i/(speeds.length-1)*320},${105-v/max*95}`).join(' ');svg.innerHTML+=`<polyline points="${pts}" fill="none" stroke="#39a5ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`}}
 $('resetBtn').onclick=()=>{elapsed=0;totalM=0;maxKmh=0;sprintM=0;highM=0;bouts=0;lastSpeed=0;lastPos=null;inSprint=false;speeds=[];active=false;paused=false;if(timer)clearInterval(timer);if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;$('startBtn').textContent='START SESSION & ENABLE GPS';$('gpsState').textContent='GPS not started';render();makeReport()};
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();makeReport();
+showTab('home');render();makeReport();
 </script>
 </body></html>
