@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d18">
 <link rel="manifest" href="manifest.webmanifest">
-<title>RUN LIKE A PRO — Beta 05</title>
+<title>RUN LIKE A PRO — Coman Edition</title>
 <style>
 :root{--bg:#080d18;--panel:#111b2b;--panel2:#172438;--blue:#39a5ff;--cyan:#62d7ff;--muted:#9aabc1;--white:#f5f8ff;--line:#263750;--green:#55dfa2;--orange:#ffbd59}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13233b 0,#080d18 48%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);max-width:760px;margin-inline:auto}
@@ -20,14 +20,29 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 .sectiontitle{font-size:16px;font-weight:850;margin:4px 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.coach{font-size:23px;font-weight:850;margin:6px 0}.timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px}.minute{height:12px;border-radius:3px;background:#26364b}.minute.jog{background:#3189c8}.minute.run{background:#f3a83e}.minute.walk{background:#5cbd91}.minute.gap{background:#4a5260}
 .legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:9px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
 .chart{width:100%;height:120px;display:block;background:#0c1625;border-radius:12px}.notice{border-left:3px solid var(--orange);padding:9px 11px;background:#251f16;color:#f6d7a1;border-radius:7px;font-size:11px;line-height:1.45;margin-top:12px}
+.pro-hero{position:relative;overflow:hidden;margin:10px 0 17px;padding:22px 18px 19px;border:1px solid #267fc0;border-radius:22px;background:radial-gradient(circle at 88% 12%,#1767a8 0,#12365d 28%,#0d1b2e 68%,#091321 100%);box-shadow:0 18px 38px #0006}
+.pro-kicker{font-size:11px;letter-spacing:2px;font-weight:950;color:#83d8ff}
+.pro-question{font-size:clamp(17px,4vw,22px);font-weight:900;line-height:1.05;margin:13px 0 2px;color:#fff}
+.pro-name{font-size:clamp(42px,11vw,68px);font-weight:1000;letter-spacing:-3px;line-height:.94;margin:4px 0 12px;color:#fff;text-shadow:0 4px 22px #0007}
+.pro-edition{display:inline-flex;align-items:center;gap:7px;background:#1685df;color:#001326;font-size:11px;font-weight:950;letter-spacing:1px;padding:7px 10px;border-radius:7px}
+.pro-match{font-size:13px;font-weight:800;color:#e3f2ff;margin-top:13px}
+.pro-meta{font-size:11px;color:#b9cce1;margin-top:4px}
+.pro-promise{font-size:13px;line-height:1.4;color:#dcecff;font-weight:750;margin-top:15px;padding-top:12px;border-top:1px solid #ffffff25}
 .hidden{display:none!important}.footer{color:#71839b;font-size:10px;text-align:center;padding:16px 5px 25px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.clock{font-size:64px}}
 </style>
 </head>
 <body>
-<header><div class="brand">RUN LIKE <span>A PRO</span></div><div class="tag">BETA 05 · MATCH MODE</div></header>
-<h1>DON'T JUST WATCH THE LEGENDS.<br><span style="color:var(--blue)">RUN LIKE THEM.</span></h1>
-<div class="sub">A 90-minute football movement session inspired by Kingsley Coman.</div>
+<header><div class="brand">RUN LIKE <span>A PRO</span></div><div class="tag">COMAN EDITION · 90 MINUTES</div></header>
+<section class="pro-hero" aria-label="Your selected professional player">
+<div class="pro-kicker">TODAY'S PRO PLAYER</div>
+<div class="pro-question">YOU'RE RUNNING LIKE</div>
+<div class="pro-name">COMAN.</div>
+<div class="pro-edition">KINGSLEY COMAN · BAYERN MUNICH</div>
+<div class="pro-match">1. FC KÖLN 1–2 FC BAYERN MÜNCHEN</div>
+<div class="pro-meta">27 MAY 2023 · FULL 90-MINUTE SESSION</div>
+<div class="pro-promise">FOLLOW KINGSLEY COMAN'S MATCH MOVEMENT PATTERN — JOG, RUN, RECOVER AND BUILD YOUR OWN MATCH REPORT.</div>
+</section>
 <div class="nav">
 <button class="active" data-tab="session">Session</button><button data-tab="performance">Match performance</button><button data-tab="report">My report</button>
 </div>
@@ -39,7 +54,7 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 <div class="progress"><div id="bar"></div></div>
 <div class="eyebrow">NEXT MOVEMENT CUE</div><div class="coach" id="cue">Ready to begin</div>
 <div class="muted" id="cueDetail">Allow location access for live running statistics. Use a safe, open route.</div>
-<button class="primary" id="startBtn">START SESSION & ENABLE GPS</button>
+<button class="primary" id="startBtn">START COMAN'S SESSION</button>
 <div class="row" style="margin-top:9px"><button class="secondary" id="pauseBtn">Pause</button><button class="secondary" id="stopBtn">Finish session</button><button class="secondary" id="voiceBtn">Test voice</button></div>
 <div class="notice">GPS needs location permission and works best outdoors. Keep your phone secure while running. Voice playback and GPS in the background depend on your iPhone/browser settings.</div>
 </div>
