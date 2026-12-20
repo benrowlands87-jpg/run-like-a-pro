@@ -1,0 +1,10 @@
+{
+  "name": "RUN LIKE A PRO \u2014 Coman 90",
+  "short_name": "RUN LIKE A PRO",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "description": "A 90-minute match-clock running session inspired by Kingsley Coman's recorded movement."
+}
