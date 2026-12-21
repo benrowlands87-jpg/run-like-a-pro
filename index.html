@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RUN LIKE A PRO">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>RUN LIKE A PRO — Coman Edition</title>
 <style>
@@ -33,7 +37,7 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 </style>
 </head>
 <body>
-<header><div class="brand">RUN LIKE <span>A PRO</span></div><div class="tag">COMAN + MUKIELE · PLAYER PROFILES</div></header>
+<header><div class="brand">RUN LIKE <span>A PRO</span></div><div style="display:flex;align-items:center;gap:7px"><button class="secondary" id="installBtn" style="padding:7px 9px;font-size:10px">INSTALL APP</button><div class="tag">COMAN + MUKIELE · PLAYER PROFILES</div></div></header>
 <div class="nav">
 <button class="active" data-tab="home">Home</button><button data-tab="session">Session</button><button data-tab="performance">Player stats</button><button data-tab="report">My report</button>
 </div>
@@ -151,7 +155,21 @@ $('stopBtn').onclick=()=>{active=false;paused=false;if(timer)clearInterval(timer
 $('voiceBtn').onclick=()=>speak('Voice test. RUN LIKE A PRO. Keep a steady pace and stay in control.');
 function makeReport(){$('rDistance').textContent=(totalM/1000).toFixed(2)+' km';$('rTop').textContent=maxKmh.toFixed(1);$('rSprint').textContent=Math.round(sprintM)+' m';$('rBouts').textContent=bouts;$('rHigh').textContent=Math.round(highM)+' m';$('rDuration').textContent=fmt(elapsed);let svg=$('speedChart');svg.innerHTML='<path d="M0 100 H320" stroke="#34445b" fill="none"/>';if(speeds.length>1){let max=Math.max(5,...speeds);let pts=speeds.map((v,i)=>`${i/(speeds.length-1)*320},${105-v/max*95}`).join(' ');svg.innerHTML+=`<polyline points="${pts}" fill="none" stroke="#39a5ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`}}
 $('resetBtn').onclick=()=>{elapsed=0;totalM=0;maxKmh=0;sprintM=0;highM=0;bouts=0;lastSpeed=0;lastPos=null;inSprint=false;speeds=[];active=false;paused=false;if(timer)clearInterval(timer);if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;$('startBtn').textContent='START SESSION & ENABLE GPS';$('gpsState').textContent='GPS not started';render();makeReport()};
+let installPrompt=null;
+const installBtn=$('installBtn');
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function refreshInstallButton(){if(isStandalone()){installBtn.textContent='APP INSTALLED';installBtn.disabled=true;installBtn.style.opacity='.65'}else{installBtn.textContent='INSTALL APP';installBtn.disabled=false}}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;refreshInstallButton()});
+window.addEventListener('appinstalled',()=>{installPrompt=null;refreshInstallButton()});
+installBtn.onclick=async()=>{
+ if(isStandalone()){return}
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;refreshInstallButton();return}
+ if(isIOS()){alert('To install RUN LIKE A PRO on your iPhone:\\n\\n1. Open this website in Safari.\\n2. Tap the Share button.\\n3. Choose “Add to Home Screen”.\\n4. Tap “Add”.\\n\\nThe app will then appear on your home screen.');return}
+ alert('To install RUN LIKE A PRO, open your browser menu and choose “Install app” or “Add to Home Screen”, if available. On iPhone, use Safari’s Share button and choose “Add to Home Screen”.');
+};
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+refreshInstallButton();
 showTab('home');render();makeReport();
 </script>
 </body></html>
