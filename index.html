@@ -42,6 +42,8 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 
 .player-status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:7px;font-size:9px;font-weight:950;letter-spacing:.8px;background:#102b25;color:#70e8b1;border:1px solid #24624e}.player-status.profile{background:#292313;color:#ffd27c;border-color:#6c5424}.player-status.locked{background:#1d2635;color:#b8c9df;border-color:#3a4b62}.player-card-head{display:flex;align-items:center;gap:13px;margin:10px 0}.player-monogram{width:66px;height:66px;flex:0 0 66px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#1b6ca6,#101d32);border:1px solid #3b9bdc;color:#fff;font-size:25px;font-weight:1000;letter-spacing:-1px}.player-card-head .option-name{margin:0;font-size:clamp(22px,6vw,30px)}.player-card-head .option-meta{margin-top:4px}.access-row{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #263750}.access-row:last-child{border-bottom:0}.access-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#17314a;color:#62d7ff;font-weight:950}.access-row strong{display:block;font-size:12px}.access-row small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:3px}
 .player-details{margin-top:12px;border-top:1px solid #2a405a;padding-top:10px}.player-details summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:#72cfff;font-size:10px;font-weight:950;letter-spacing:.8px;padding:9px 2px}.player-details summary::-webkit-details-marker{display:none}.player-details summary span{font-size:17px}.player-details[open] summary span{transform:rotate(45deg)}.detail-grid{margin-top:8px}.player-overview .metric{min-height:78px}.player-overview .metric strong{font-size:21px}
+
+.player-directory-intro{border-color:#287fc2;background:linear-gradient(135deg,#153653,#101b2c)}.player-hub{scroll-margin-top:12px}.player-hub-head{display:flex;align-items:center;gap:13px;padding-bottom:13px;border-bottom:1px solid #2a405a}.player-hub-head .sectiontitle{font-size:22px;margin:4px 0}.player-hub-head .player-monogram{width:62px;height:62px;flex-basis:62px}.kimmich-monogram{background:linear-gradient(145deg,#8b642b,#332719);border-color:#b88b4d}.player-facts{padding:13px 0}.player-facts>span,.profile-placeholder strong{font-size:9px;letter-spacing:1px;font-weight:950;color:#78cfff}.player-facts p{font-size:12px;line-height:1.5;color:#d4e1ef;margin:6px 0 0}.profile-placeholder{display:grid;gap:5px;padding:11px 12px;background:#0d1928;border:1px solid #263a52;border-radius:11px}.profile-placeholder span{font-size:11px;line-height:1.45;color:#9aabc1}.match-library{margin-top:16px;padding-top:13px;border-top:1px solid #2a405a}.match-library-head{display:flex;justify-content:space-between;align-items:center}.match-library-head .sectiontitle{margin:4px 0 10px}.match-count{font-size:11px;font-weight:950;color:#77d2ff;background:#15324c;padding:7px 9px;border-radius:8px}.match-card{padding:12px;background:#0c1726;border:1px solid #2a405a;border-radius:13px}.match-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}.match-card-head strong{display:block;font-size:12px;line-height:1.4}.match-card-head small{display:block;color:#9aabc1;font-size:10px;margin-top:4px}.match-tag{font-size:8px;font-weight:950;letter-spacing:.7px;color:#85e9b8;border:1px solid #28634f;background:#102a25;padding:6px 7px;border-radius:6px;white-space:nowrap}.match-card .player-details{margin-top:10px}
 </style>
 </head>
 <body>
@@ -99,19 +101,50 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 </div></div>
 </section>
 <section id="performance" class="hidden">
-<div class="panel">
-<div class="eyebrow">PRO PLAYER · REFERENCE MATCH</div><div class="sectiontitle">KINGSLEY COMAN</div><div class="muted">1. FC Köln 1–2 FC Bayern München · 27 May 2023</div>
-<div class="grid player-overview" style="margin-top:13px">
-<div class="metric"><strong>8.61 km</strong><small>DISTANCE COVERED</small></div><div class="metric"><strong>31.12</strong><small>TOP SPEED · KM/H</small></div><div class="metric"><strong>23</strong><small>SPRINTS</small></div>
+<div class="panel player-directory-intro">
+<div class="eyebrow">THE PLAYER LIBRARY</div>
+<div class="sectiontitle">PLAYER PROFILES</div>
+<div class="muted">Each player has one profile. Their career information, seasons and match performances are organised underneath that player, so the library can grow without mixing one match's figures with a player's overall record.</div>
 </div>
-<details class="player-details"><summary>VIEW FULL PLAYER STATS <span>＋</span></summary>
+
+<div class="panel player-hub" id="comanProfile">
+<div class="player-hub-head"><div class="player-monogram">KC</div><div><div class="eyebrow">PLAYER PROFILE · WINGER</div><div class="sectiontitle">KINGSLEY COMAN</div><div class="muted">FC Bayern Munich · Wide forward / winger</div></div></div>
+<div class="player-facts"><span>PLAYER OVERVIEW</span><p>Explosive wide attacker known for direct running, changes of pace and one-versus-one play.</p></div>
+<div class="profile-placeholder"><strong>CAREER & SEASON RECORD</strong><span>Career appearances, goals, assists and season-by-season totals will be added here when verified. They will remain separate from individual match tracking figures.</span></div>
+<div class="match-library">
+<div class="match-library-head"><div><div class="eyebrow">MATCH LIBRARY · 1 MATCH</div><div class="sectiontitle">MATCH PERFORMANCES</div></div><span class="match-count">01</span></div>
+<article class="match-card">
+<div class="match-card-head"><div><strong>1. FC Köln 1–2 FC Bayern München</strong><small>27 May 2023 · Bundesliga · Reference match</small></div><span class="match-tag">TRACKING</span></div>
+<div class="grid player-overview" style="margin-top:12px">
+<div class="metric"><strong>8.61 km</strong><small>DISTANCE IN THIS MATCH</small></div><div class="metric"><strong>31.12</strong><small>TOP SPEED · KM/H</small></div><div class="metric"><strong>23</strong><small>SPRINTS</small></div>
+</div>
+<details class="player-details"><summary>VIEW FULL MATCH TRACKING STATS <span>＋</span></summary>
 <div class="grid detail-grid">
 <div class="metric"><strong>338 m</strong><small>SPRINT DISTANCE</small></div><div class="metric"><strong>924 m</strong><small>HIGH-SPEED DISTANCE</small></div><div class="metric"><strong>44 sec</strong><small>SPRINT TIME</small></div><div class="metric"><strong>2,746</strong><small>ACCELERATION SAMPLES*</small></div><div class="metric"><strong>2,998</strong><small>DECELERATION SAMPLES*</small></div><div class="metric"><strong>108,452</strong><small>VALID TRACKING SAMPLES</small></div>
 </div>
-<div class="notice">These are figures from the single-match tracking analysis used for this prototype. Acceleration/deceleration figures are samples, not separate real-world events. Professional top speed is a reference, not a target for your workout.</div>
+<div class="notice">These are figures from this single-match tracking analysis, not Coman's career or season averages. Acceleration/deceleration figures are samples, not separate real-world events. Professional top speed is a reference, not a target for your workout.</div>
 </details>
+</article>
 </div>
-<div class="panel" id="kimmichProfile"><div class="eyebrow">PRO PLAYER · VERIFIED MATCH TRACKING</div><div class="sectiontitle">JOSHUA KIMMICH</div><div class="muted">1. FC Köln 1–2 FC Bayern München · 27 May 2023 · Central midfielder</div><div class="grid player-overview" style="margin-top:13px"><div class="metric"><strong>12.742 km</strong><small>DISTANCE COVERED</small></div><div class="metric"><strong>30.04</strong><small>TOP SPEED · KM/H</small></div><div class="metric"><strong>8</strong><small>SPRINTS</small></div></div><details class="player-details"><summary>VIEW FULL PLAYER STATS & MOVEMENT <span>＋</span></summary><div class="grid detail-grid"><div class="metric"><strong>648 m</strong><small>HIGH-SPEED DISTANCE · ≥19.8 KM/H</small></div><div class="metric"><strong>121 m</strong><small>SPRINT DISTANCE · ≥25 KM/H</small></div><div class="metric"><strong>16.3 sec</strong><small>SPRINT TIME</small></div><div class="metric"><strong>2,861</strong><small>ACCELERATION SAMPLES*</small></div><div class="metric"><strong>3,387</strong><small>DECELERATION SAMPLES*</small></div><div class="metric"><strong>145,967</strong><small>VALID TRACKING SAMPLES</small></div></div><div class="notice">Figures are from one match analysis. Acceleration/deceleration values are samples, not separate events. The movement profile uses minute-level dominant intensity; it does not reproduce exact second-by-second actions. Professional speed is a reference, not a personal target.</div><div class="sectiontitle" style="margin-top:16px">KIMMICH · 90-MINUTE MOVEMENT PROFILE</div><div class="timeline" id="kimmichTimeline"></div><div class="legend"><span><i class="dot" style="background:#3189c8"></i>Jog</span><span><i class="dot" style="background:#f3a83e"></i>Run</span><span><i class="dot" style="background:#5cbd91"></i>Walk</span></div></details></div>
+</div>
+
+<div class="panel player-hub" id="kimmichProfile">
+<div class="player-hub-head"><div class="player-monogram kimmich-monogram">JK</div><div><div class="eyebrow">PLAYER PROFILE · CENTRAL MIDFIELDER</div><div class="sectiontitle">JOSHUA KIMMICH</div><div class="muted">FC Bayern Munich · Central / defensive midfielder</div></div></div>
+<div class="player-facts"><span>PLAYER OVERVIEW</span><p>Midfield organiser whose role combines circulation, support movement, pressing and covering space across the pitch.</p></div>
+<div class="profile-placeholder"><strong>CAREER & SEASON RECORD</strong><span>Career appearances, goals, assists and season-by-season totals will be added here when verified. They will remain separate from individual match tracking figures.</span></div>
+<div class="match-library">
+<div class="match-library-head"><div><div class="eyebrow">MATCH LIBRARY · 1 MATCH</div><div class="sectiontitle">MATCH PERFORMANCES</div></div><span class="match-count">01</span></div>
+<article class="match-card">
+<div class="match-card-head"><div><strong>1. FC Köln 1–2 FC Bayern München</strong><small>27 May 2023 · Bundesliga · Full 90 minutes</small></div><span class="match-tag">TRACKING</span></div>
+<div class="grid player-overview" style="margin-top:12px"><div class="metric"><strong>12.742 km</strong><small>DISTANCE IN THIS MATCH</small></div><div class="metric"><strong>30.04</strong><small>TOP SPEED · KM/H</small></div><div class="metric"><strong>8</strong><small>SPRINTS</small></div></div>
+<details class="player-details"><summary>VIEW FULL MATCH STATS & MOVEMENT <span>＋</span></summary>
+<div class="grid detail-grid"><div class="metric"><strong>648 m</strong><small>HIGH-SPEED DISTANCE · ≥19.8 KM/H</small></div><div class="metric"><strong>121 m</strong><small>SPRINT DISTANCE · ≥25 KM/H</small></div><div class="metric"><strong>16.3 sec</strong><small>SPRINT TIME</small></div><div class="metric"><strong>2,861</strong><small>ACCELERATION SAMPLES*</small></div><div class="metric"><strong>3,387</strong><small>DECELERATION SAMPLES*</small></div><div class="metric"><strong>145,967</strong><small>VALID TRACKING SAMPLES</small></div></div>
+<div class="notice">Figures are from this one match, not Kimmich's career or season averages. Acceleration/deceleration values are samples, not separate events. The movement profile uses minute-level dominant intensity; it does not reproduce exact second-by-second actions. Professional speed is a reference, not a personal target.</div>
+<div class="sectiontitle" style="margin-top:16px">90-MINUTE MOVEMENT PROFILE</div><div class="timeline" id="kimmichTimeline"></div><div class="legend"><span><i class="dot" style="background:#3189c8"></i>Jog</span><span><i class="dot" style="background:#f3a83e"></i>Run</span><span><i class="dot" style="background:#5cbd91"></i>Walk</span></div>
+</details>
+</article>
+</div>
+</div>
 <div class="panel" id="kevinPhillipsProfile">
 <div class="eyebrow">SUNDERLAND LEGEND · STRIKER</div>
 <div class="sectiontitle">KEVIN PHILLIPS</div>
