@@ -51,7 +51,7 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 <body>
 <header><div class="brand">RUN LIKE <span>A PRO</span></div><div style="display:flex;align-items:center;gap:7px"><button class="secondary" id="installBtn" style="padding:7px 9px;font-size:10px">INSTALL APP</button><div class="tag">COMAN + KIMMICH · PLAYER EXPERIENCES</div></div></header>
 <div class="nav">
-<button class="active" data-tab="home">Home</button><button data-tab="session">Session</button><button data-tab="performance">Player stats</button><button data-tab="report">My report</button><button data-tab="players">Player store</button><button data-tab="premium">PRO+</button><button data-tab="position">My position</button><button data-tab="myplayer">My footballer</button>
+<button class="active" data-tab="home">Home</button><button data-tab="session">Session</button><button data-tab="performance">Players</button><button data-tab="report">My report</button><button data-tab="players">Player library</button>
 </div>
 <section id="home">
 <div class="home-hero">
@@ -59,7 +59,7 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
  <div class="home-hero-copy"><div class="hero-overline">TRAIN WITH THE MOVEMENT OF THE GAME</div><h1>DON'T JUST WATCH<br>THE LEGENDS.<br><span>RUN LIKE THEM.</span></h1><p>Experience professional football movement. Follow a real match-inspired session, hear live coaching and measure your own performance.</p></div>
  <div class="home-hero-foot"><span>90-MINUTE FORMAT</span><span>LIVE GPS</span><span>VOICE COACHING</span></div>
 </div>
-<div class="home-section-head"><div><div class="eyebrow">FEATURED PLAYER EXPERIENCES</div><div class="sectiontitle">A few players to get started</div></div><span class="section-count">EXPLORE THE LIBRARY BELOW</span></div>
+<div class="home-section-head"><div><div class="eyebrow">FEATURED PLAYER EXPERIENCES</div><div class="sectiontitle">Choose your player</div></div><span class="section-count">MATCH-BASED EXPERIENCES</span></div>
 <div class="home-options">
  <article class="home-option featured">
   <div class="player-feature-top"><span class="option-label">YOUR FREE PLAYER EXPERIENCE</span><span class="availability"><i></i> PLAY NOW</span></div>
@@ -72,14 +72,11 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
  <div class="home-option profile-option"><div class="option-top"><span class="option-label">SUNDERLAND LEGEND</span><span class="option-number">03</span></div><div class="profile-name-row"><div class="player-art small-art">KP</div><div><div class="option-name compact">KEVIN<br>PHILLIPS</div><div class="option-meta">Sunderland · 1997–2003</div></div></div><p>Explore his Sunderland career and Golden Boot season. Historical profile only.</p><button class="secondary home-action" data-profile="kevinPhillipsProfile">VIEW PLAYER PROFILE <b>→</b></button></div>
  </div>
 <button class="secondary" id="homeBrowsePlayersBtn" style="width:100%;margin-top:12px">BROWSE ALL PLAYERS →</button>
-<div class="home-section-head utility-head"><div><div class="eyebrow">YOUR PERFORMANCE</div><div class="sectiontitle">Make every session count</div></div></div>
+<div class="home-section-head utility-head"><div><div class="eyebrow">YOUR PERFORMANCE</div><div class="sectiontitle">Your session results</div></div></div>
 <div class="home-tools">
  <button class="home-report" id="homeReportBtn"><span class="tool-icon">↗</span><span><b>MY PERFORMANCE REPORT</b><small>Your distance, speed and sprint results</small></span><span class="tool-arrow">›</span></button>
- <button class="home-report" id="homePositionBtn"><span class="tool-icon">◎</span><span><b>BUILD MY POSITION PLAN</b><small>Training shaped around your football role</small></span><span class="tool-arrow">›</span></button>
- <button class="home-report" id="homeStoreBtn"><span class="tool-icon">▦</span><span><b>EXPLORE PLAYER LIBRARY</b><small>Discover profiles and upcoming experiences</small></span><span class="tool-arrow">›</span></button>
- <button class="home-report" id="homePremiumBtn"><span class="tool-icon">✦</span><span><b>RUN LIKE A PRO+</b><small>Planned membership · £5.99 per month</small></span><span class="tool-arrow">›</span></button>
 </div>
-<div class="home-disclaimer">Coman is currently the only playable player session. Other player profiles are clearly marked and will only become playable when suitable movement data is verified. Professional statistics are references, not personal targets.</div>
+<div class="home-disclaimer">Choose Coman or Kimmich and follow their available match movement data in a guided 90-minute session. Some sections are app-designed where complete tracking data is unavailable. Professional statistics are references, not personal targets.</div>
 </section>
 <section id="session" class="hidden">
 <div class="panel" id="sessionPlayerPicker">
@@ -114,7 +111,7 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 <div class="panel player-directory-intro">
 <div class="eyebrow">THE PLAYER LIBRARY</div>
 <div class="sectiontitle">PLAYER PROFILES</div>
-<div class="muted">Each player has one profile. Their career information, seasons and match performances are organised underneath that player, so the library can grow without mixing one match's figures with a player's overall record.</div>
+<div class="muted">A quick look at each player and the match data behind their running experience. Open the match details only when you want the extra numbers.</div>
 </div>
 
 <div class="panel player-hub" id="comanProfile">
@@ -358,7 +355,7 @@ let activePlayer=null;let activeProfile=profile;
 function drawTimeline(){let el=$('proTimeline');el.innerHTML='';(activePlayer==='kimmich'?kimmichProfile:profile.concat(Array(20).fill('recovery'))).forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+(v==='recovery'?'Designed recovery':labels[v]);el.appendChild(d)});let ke=$('kimmichTimeline');if(ke){ke.innerHTML='';kimmichProfile.forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+labels[v];ke.appendChild(d)})}}
 function selectPlayer(player){activePlayer=player;activeProfile=player==='kimmich'?kimmichProfile:profile;drawTimeline();$('startBtn').disabled=false;$('startBtn').textContent=player==='kimmich'?'START KIMMICH SESSION':'START COMAN\'S SESSION';$('cue').textContent='Ready to begin';$('cueDetail').textContent=player==='kimmich'?'Follow Kimmich\'s recorded minute-level movement mix at your own controlled effort.':'Follow Coman\'s available match movement profile at your own controlled effort.';$('sessionChoiceStatus').textContent=(player==='kimmich'?'Joshua Kimmich':'Kingsley Coman')+' selected. Your session is ready when you are.';$('chooseComan').classList.toggle('active',player==='coman');$('chooseKimmich').classList.toggle('active',player==='kimmich');}
 $('chooseComan').onclick=()=>selectPlayer('coman');$('chooseKimmich').onclick=()=>selectPlayer('kimmich');
-function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report','players','premium','position','myplayer'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('homeStartBtn').onclick=()=>{selectPlayer('coman');showTab('session');$('startBtn').click()};$('homeKimmichBtn').onclick=()=>{selectPlayer('kimmich');showTab('session');$('startBtn').click()};$('storeKimmichBtn').onclick=()=>{selectPlayer('kimmich');showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');$('homeStoreBtn').onclick=()=>showTab('players');$('homeBrowsePlayersBtn').onclick=()=>showTab('players');$('homePremiumBtn').onclick=()=>showTab('premium');$('homePositionBtn').onclick=()=>showTab('position');$('storeComanBtn').onclick=()=>{selectPlayer('coman');showTab('session')};$('storeMukieleBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('mukieleProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('storeKevinBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('kevinPhillipsProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('premiumBackBtn').onclick=()=>showTab('home');document.querySelectorAll('.home-action[data-profile]').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
+function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report','players','premium','position','myplayer'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('homeStartBtn').onclick=()=>{selectPlayer('coman');showTab('session');$('startBtn').click()};$('homeKimmichBtn').onclick=()=>{selectPlayer('kimmich');showTab('session');$('startBtn').click()};$('storeKimmichBtn').onclick=()=>{selectPlayer('kimmich');showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');$('homeBrowsePlayersBtn').onclick=()=>showTab('players');$('storeComanBtn').onclick=()=>{selectPlayer('coman');showTab('session')};$('storeMukieleBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('mukieleProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('storeKevinBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('kevinPhillipsProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('premiumBackBtn').onclick=()=>showTab('home');document.querySelectorAll('.home-action[data-profile]').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
 
 const positionPlans={
 winger:{title:"WINGER / WIDE FORWARD",focus:"Repeated high-speed runs, changes of pace, acceleration and recovery between efforts.",sessions:["Speed foundations: warm up, then 6 short controlled accelerations with full walking recovery.","Repeat efforts: 4 rounds of 2 minutes varied jogging and controlled faster running, with 2 minutes easy recovery.","Match engine: 25–35 minutes comfortable running with 5 brief pace increases."]},
