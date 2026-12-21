@@ -495,7 +495,7 @@ function softenAllCapsText(root=document.body){
   const value=node.nodeValue;
   if(!value || !/[A-Z]/.test(value) || /[a-z]/.test(value)) continue;
   // Keep player monograms as two uppercase initials when softening interface copy.
-  if(node.parentElement && node.parentElement.closest('.player-art, .player-monogram')) continue;
+  if(node.parentElement && node.parentElement.closest('.player-art, .player-monogram, .brand')) continue;
   let softened=value.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
   softened=softened.replace(/\bgps\b/gi,'GPS').replace(/\bkm\/h\b/gi,'km/h');
   node.nodeValue=softened;
