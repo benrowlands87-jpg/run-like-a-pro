@@ -457,6 +457,29 @@ renderMyProfile();
 setMusicMode();
 $('profilePlanBtn').onclick=()=>{const p=$('myPlayerPosition').value;const map={'Winger / wide forward':'winger','Striker / centre forward':'striker','Central midfielder':'midfielder','Full-back / wing-back':'fullback','Centre-back':'centreback','Goalkeeper':'goalkeeper'};$('positionSelect').value=map[p]||'winger';const level=$('myPlayerLevel').value;$('levelSelect').value=level==='Building fitness / returning'?'beginner':level==='Advanced / competitive'?'advanced':'regular';showTab('position');$('buildPlanBtn').click()};
 
+
+// Use sentence case throughout the interface, including text added dynamically.
+function softenAllCapsText(root=document.body){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode()) nodes.push(walker.currentNode);
+ for(const node of nodes){
+  const value=node.nodeValue;
+  if(!value || !/[A-Z]/.test(value) || /[a-z]/.test(value)) continue;
+  let softened=value.toLowerCase().replace(/(^|[.!?]\\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
+  softened=softened.replace(/\\bgps\\b/gi,'GPS').replace(/\\bkm\\/h\\b/gi,'km/h');
+  node.nodeValue=softened;
+ }
+}
+softenAllCapsText();
+const sentenceCaseObserver=new MutationObserver(records=>{
+ for(const record of records){
+  if(record.type==='characterData') softenAllCapsText(record.target.parentElement);
+  for(const added of record.addedNodes) if(added.nodeType===Node.ELEMENT_NODE) softenAllCapsText(added);
+ }
+});
+sentenceCaseObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+
 showTab('home');render();makeReport();
 </script>
 </body></html>
