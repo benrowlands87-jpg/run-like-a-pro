@@ -82,6 +82,14 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 <div class="home-disclaimer">Coman is currently the only playable player session. Other player profiles are clearly marked and will only become playable when suitable movement data is verified. Professional statistics are references, not personal targets.</div>
 </section>
 <section id="session" class="hidden">
+<div class="panel" id="sessionPlayerPicker">
+<div class="eyebrow">CHOOSE YOUR PLAYER</div><div class="sectiontitle">WHO DO YOU WANT TO RUN LIKE?</div>
+<div class="muted">Choose a professional player to load their match-inspired 90-minute movement session. Nothing starts until you press the start button.</div>
+<div class="grid" style="margin-top:13px">
+<button class="secondary" id="chooseComan" style="min-height:76px"><strong>KINGSLEY COMAN</strong><small style="display:block;margin-top:5px">WINGER · BAYERN</small></button>
+<button class="secondary" id="chooseKimmich" style="min-height:76px"><strong>JOSHUA KIMMICH</strong><small style="display:block;margin-top:5px">MIDFIELDER · BAYERN</small></button>
+</div><div class="muted" id="sessionChoiceStatus" style="margin-top:10px">Select a player above to load their session.</div>
+</div>
 <div class="panel">
 <div class="row"><div class="eyebrow">MATCH CLOCK</div><div class="pill" id="gpsState">GPS not started</div></div>
 <div class="clock" id="clock">00:00</div>
@@ -89,7 +97,7 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 <div class="progress"><div id="bar"></div></div>
 <div class="eyebrow">NEXT MOVEMENT CUE</div><div class="coach" id="cue">Ready to begin</div>
 <div class="muted" id="cueDetail">Allow location access for live running statistics. Use a safe, open route.</div>
-<button class="primary" id="startBtn">START COMAN'S SESSION</button>
+<button class="primary" id="startBtn" disabled>CHOOSE A PLAYER FIRST</button>
 <div class="row" style="margin-top:9px"><button class="secondary" id="pauseBtn">Pause</button><button class="secondary" id="stopBtn">Finish session</button><button class="secondary" id="voiceBtn">Test voice</button></div>
 <div class="notice">GPS needs location permission and works best outdoors. Keep your phone secure while running. Voice playback and GPS in the background depend on your iPhone/browser settings.</div>
 </div>
@@ -346,10 +354,10 @@ let elapsed=0, timer=null, watch=null, wakeLock=null, lastPos=null, totalM=0, ma
 const $=id=>document.getElementById(id);
 function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
 const kimmichProfile=["jog","walk","jog","jog","walk","jog","jog","walk","walk","jog","jog","jog","walk","walk","walk","walk","jog","jog","jog","jog","jog","walk","walk","walk","walk","walk","jog","walk","jog","walk","jog","walk","walk","walk","walk","jog","walk","jog","jog","walk","walk","jog","jog","walk","walk","walk","walk","jog","walk","jog","jog","jog","walk","walk","walk","jog","walk","walk","walk","jog","jog","walk","walk","walk","jog","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","jog","walk","jog","walk","walk","walk","walk","walk","jog","jog","jog","walk","walk","jog"];
-let activePlayer='coman';let activeProfile=profile;
+let activePlayer=null;let activeProfile=profile;
 function drawTimeline(){let el=$('proTimeline');el.innerHTML='';(activePlayer==='kimmich'?kimmichProfile:profile.concat(Array(20).fill('recovery'))).forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+(v==='recovery'?'Designed recovery':labels[v]);el.appendChild(d)});let ke=$('kimmichTimeline');if(ke){ke.innerHTML='';kimmichProfile.forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+labels[v];ke.appendChild(d)})}}
-function selectPlayer(player){activePlayer=player;activeProfile=player==='kimmich'?kimmichProfile:profile;drawTimeline();$('startBtn').textContent=player==='kimmich'?'START KIMMICH SESSION':'START COMAN\'S SESSION';$('cue').textContent='Ready to begin';$('cueDetail').textContent=player==='kimmich'?'Follow Kimmich\'s recorded minute-level movement mix at your own controlled effort.':'Allow location access for live running statistics. Use a safe, open route.';}
-selectPlayer('coman');
+function selectPlayer(player){activePlayer=player;activeProfile=player==='kimmich'?kimmichProfile:profile;drawTimeline();$('startBtn').disabled=false;$('startBtn').textContent=player==='kimmich'?'START KIMMICH SESSION':'START COMAN\'S SESSION';$('cue').textContent='Ready to begin';$('cueDetail').textContent=player==='kimmich'?'Follow Kimmich\'s recorded minute-level movement mix at your own controlled effort.':'Follow Coman\'s available match movement profile at your own controlled effort.';$('sessionChoiceStatus').textContent=(player==='kimmich'?'Joshua Kimmich':'Kingsley Coman')+' selected. Your session is ready when you are.';$('chooseComan').classList.toggle('active',player==='coman');$('chooseKimmich').classList.toggle('active',player==='kimmich');}
+$('chooseComan').onclick=()=>selectPlayer('coman');$('chooseKimmich').onclick=()=>selectPlayer('kimmich');
 function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report','players','premium','position','myplayer'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('homeStartBtn').onclick=()=>{selectPlayer('coman');showTab('session');$('startBtn').click()};$('homeKimmichBtn').onclick=()=>{selectPlayer('kimmich');showTab('session');$('startBtn').click()};$('storeKimmichBtn').onclick=()=>{selectPlayer('kimmich');showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');$('homeStoreBtn').onclick=()=>showTab('players');$('homeBrowsePlayersBtn').onclick=()=>showTab('players');$('homePremiumBtn').onclick=()=>showTab('premium');$('homePositionBtn').onclick=()=>showTab('position');$('storeComanBtn').onclick=()=>{selectPlayer('coman');showTab('session')};$('storeMukieleBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('mukieleProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('storeKevinBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('kevinPhillipsProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('premiumBackBtn').onclick=()=>showTab('home');document.querySelectorAll('.home-action[data-profile]').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
 
 const positionPlans={
