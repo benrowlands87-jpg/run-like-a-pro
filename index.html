@@ -466,8 +466,8 @@ function softenAllCapsText(root=document.body){
  for(const node of nodes){
   const value=node.nodeValue;
   if(!value || !/[A-Z]/.test(value) || /[a-z]/.test(value)) continue;
-  let softened=value.toLowerCase().replace(/(^|[.!?]\\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
-  softened=softened.replace(/\\bgps\\b/gi,'GPS').replace(/\\bkm\\/h\\b/gi,'km/h');
+  let softened=value.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
+  softened=softened.replace(/\bgps\b/gi,'GPS').replace(/\bkm\/h\b/gi,'km/h');
   node.nodeValue=softened;
  }
 }
