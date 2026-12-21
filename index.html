@@ -41,7 +41,7 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 <body>
 <header><div class="brand">RUN LIKE <span>A PRO</span></div><div style="display:flex;align-items:center;gap:7px"><button class="secondary" id="installBtn" style="padding:7px 9px;font-size:10px">INSTALL APP</button><div class="tag">COMAN + MUKIELE · PLAYER PROFILES</div></div></header>
 <div class="nav">
-<button class="active" data-tab="home">Home</button><button data-tab="session">Session</button><button data-tab="performance">Player stats</button><button data-tab="report">My report</button><button data-tab="players">Player store</button><button data-tab="premium">PRO+</button>
+<button class="active" data-tab="home">Home</button><button data-tab="session">Session</button><button data-tab="performance">Player stats</button><button data-tab="report">My report</button><button data-tab="players">Player store</button><button data-tab="premium">PRO+</button><button data-tab="position">My position</button>
 </div>
 <section id="home">
 <div class="home-hero"><div class="pro-kicker">YOUR FOOTBALL FITNESS EXPERIENCE</div><h1>DON'T JUST WATCH THE LEGENDS.<br><span>RUN LIKE THEM.</span></h1><p>Train with a professional match-inspired session, explore player performance and track your own numbers.</p><div class="home-hero-foot"><span>90-MINUTE MATCH FORMAT</span><span>GPS · LIVE COACHING · STATS</span></div></div>
@@ -188,6 +188,38 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 <div class="notice">Player packs and purchases are not active in this prototype. Future paid experiences will only be offered when the relevant data and image/name rights have been checked.</div>
 </div>
 </section>
+
+<section id="position" class="hidden">
+<div class="panel">
+<div class="eyebrow">YOUR FOOTBALL ROLE · YOUR TRAINING</div>
+<div class="sectiontitle">WHAT POSITION DO YOU PLAY?</div>
+<p class="muted">Choose the position you play now, or the one you want to develop towards. We'll shape your training around the movement demands of that role.</p>
+<label for="positionSelect" class="option-label">YOUR POSITION</label>
+<select id="positionSelect" style="width:100%;margin-top:8px;padding:13px;border-radius:11px;background:#101b2b;color:#fff;border:1px solid #36516f;font-size:15px">
+<option value="winger">Winger / wide forward</option><option value="striker">Striker / centre forward</option><option value="midfielder">Central midfielder</option><option value="fullback">Full-back / wing-back</option><option value="centreback">Centre-back</option><option value="goalkeeper">Goalkeeper</option>
+</select>
+<label for="levelSelect" class="option-label" style="display:block;margin-top:15px">CURRENT FITNESS LEVEL</label>
+<select id="levelSelect" style="width:100%;margin-top:8px;padding:13px;border-radius:11px;background:#101b2b;color:#fff;border:1px solid #36516f;font-size:15px">
+<option value="beginner">Building fitness / returning</option><option value="regular">Regularly active</option><option value="advanced">Advanced / competitive</option>
+</select>
+<button class="primary" id="buildPlanBtn">BUILD MY POSITION TRAINING PLAN</button>
+<div id="positionPlan" class="home-option featured" style="margin-top:14px">
+<div class="option-label">YOUR PLAN WILL APPEAR HERE</div>
+<p>Choose your position and fitness level to see your role-specific training focus and a suggested weekly structure.</p>
+</div>
+</div>
+<div class="panel">
+<div class="eyebrow">TRAIN LIKE THE ROLE YOU WANT</div>
+<div class="sectiontitle">POSITION PLAYER BUNDLES</div>
+<p class="muted">A collection of player-inspired sessions grouped by position, so you can train with the type of players and movement profiles that match your role.</p>
+<div class="home-option" style="margin-top:10px"><div class="option-name compact">WIDE PLAYERS</div><div class="option-meta">Wingers · wide forwards · attacking full-backs</div><p>Repeated runs, changes of pace, recovery and attacking transitions. Player sessions added only when tracking data is verified.</p></div>
+<div class="home-option" style="margin-top:10px"><div class="option-name compact">MIDFIELDERS</div><div class="option-meta">Central · defensive · attacking midfield</div><p>High involvement, varied running, support movement, pressing and recovery between efforts.</p></div>
+<div class="home-option" style="margin-top:10px"><div class="option-name compact">DEFENDERS</div><div class="option-meta">Centre-backs · full-backs · wing-backs</div><p>Positioning movement, short accelerations, recovery runs and repeat efforts.</p></div>
+<div class="home-option" style="margin-top:10px"><div class="option-name compact">FORWARDS</div><div class="option-meta">Strikers · centre forwards</div><p>Short sharp movements, separation runs, pressing efforts and recovery.</p></div>
+<div class="home-option" style="margin-top:10px"><div class="option-name compact">GOALKEEPERS</div><div class="option-meta">Goalkeepers</div><p>Explosive short movements, footwork, lateral movement and recovery, with goalkeeper-specific conditioning.</p></div>
+<div class="notice">Position bundles are a product concept, not purchasable yet. Each future player session must be based on verified movement data and appropriate rights. The plan builder is a starter guide, not medical or individual coaching advice.</div>
+</div>
+</section>
 <section id="premium" class="hidden">
 <div class="panel">
 <div class="eyebrow">UNLOCK THE FULL EXPERIENCE</div>
@@ -223,7 +255,7 @@ const $=id=>document.getElementById(id);
 function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
 function drawTimeline(){let el=$('proTimeline');profile.concat(Array(20).fill('recovery')).forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+(v==='recovery'?'Designed recovery':labels[v]);el.appendChild(d)})}
 drawTimeline();
-function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report','players','premium'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('homeStartBtn').onclick=()=>{showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');$('homeStoreBtn').onclick=()=>showTab('players');$('homePremiumBtn').onclick=()=>showTab('premium');$('storeComanBtn').onclick=()=>showTab('session');$('storeMukieleBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('mukieleProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('storeKevinBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('kevinPhillipsProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('premiumBackBtn').onclick=()=>showTab('home');document.querySelectorAll('.home-action').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
+function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report','players','premium','position'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('homeStartBtn').onclick=()=>{showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');$('homeStoreBtn').onclick=()=>showTab('players');$('homePremiumBtn').onclick=()=>showTab('premium');$('storeComanBtn').onclick=()=>showTab('session');$('storeMukieleBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('mukieleProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('storeKevinBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('kevinPhillipsProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('premiumBackBtn').onclick=()=>showTab('home');document.querySelectorAll('.home-action').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
 async function requestWakeLock(){if(!('wakeLock'in navigator)||document.visibilityState!=='visible')return;try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}catch(e){wakeLock=null}}
 async function releaseWakeLock(){if(wakeLock){try{await wakeLock.release()}catch(e){}wakeLock=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&active&&!paused)requestWakeLock()});
