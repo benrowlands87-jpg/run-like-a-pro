@@ -50,11 +50,11 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 </div>
 <section id="home">
 <div class="home-hero">
- <div class="home-hero-top"><span class="pro-kicker">THE FOOTBALL PERFORMANCE EXPERIENCE</span><span class="live-chip"><i></i> PLAYER 01 · AVAILABLE</span></div>
+ <div class="home-hero-top"><span class="pro-kicker">THE FOOTBALL PERFORMANCE EXPERIENCE</span><span class="live-chip"><i></i> 02 PLAYABLE EXPERIENCES</span></div>
  <div class="home-hero-copy"><div class="hero-overline">TRAIN WITH THE MOVEMENT OF THE GAME</div><h1>DON'T JUST WATCH<br>THE LEGENDS.<br><span>RUN LIKE THEM.</span></h1><p>Experience professional football movement. Follow a real match-inspired session, hear live coaching and measure your own performance.</p></div>
  <div class="home-hero-foot"><span>90-MINUTE FORMAT</span><span>LIVE GPS</span><span>VOICE COACHING</span></div>
 </div>
-<div class="home-section-head"><div><div class="eyebrow">YOUR NEXT SESSION</div><div class="sectiontitle">Choose your player</div></div><span class="section-count">01 PLAYABLE</span></div>
+<div class="home-section-head"><div><div class="eyebrow">YOUR NEXT SESSION</div><div class="sectiontitle">Choose your player</div></div><span class="section-count">02 PLAYABLE</span></div>
 <div class="home-options">
  <article class="home-option featured">
   <div class="player-feature-top"><span class="option-label">YOUR FREE PLAYER EXPERIENCE</span><span class="availability"><i></i> PLAY NOW</span></div>
@@ -275,7 +275,7 @@ const labels={jog:"JOG",run:"CONTROLLED RUN",walk:"WALK / RECOVER",recovery:"REC
 let elapsed=0, timer=null, watch=null, wakeLock=null, lastPos=null, totalM=0, maxKmh=0, sprintM=0, highM=0, bouts=0, inSprint=false, lastSpeed=0, accelCount=0,decelCount=0, speeds=[], active=false, paused=false;
 const $=id=>document.getElementById(id);
 function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
-const kimmichProfile=["jog","walk","jog","jog","walk","jog","jog","walk","walk","jog","jog","jog","walk","walk","walk","walk","jog","jog","jog","jog","jog","walk","walk","walk","walk","walk","jog","walk","jog","walk","jog","walk","walk","walk","walk","jog","walk","jog","jog","walk","walk","jog","jog","walk","walk","walk","walk","jog","walk","jog","jog","jog","walk","walk","walk","jog","walk","walk","walk","jog","jog","walk","walk","walk","jog","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","jog","walk","jog","walk","walk","walk","walk","walk","jog","jog","walk","walk","walk","walk","jog","jog"];
+const kimmichProfile=["jog","walk","jog","jog","walk","jog","jog","walk","walk","jog","jog","jog","walk","walk","walk","walk","jog","jog","jog","jog","jog","walk","walk","walk","walk","walk","jog","walk","jog","walk","jog","walk","walk","walk","walk","jog","walk","jog","jog","walk","walk","jog","jog","walk","walk","walk","walk","jog","walk","jog","jog","jog","walk","walk","walk","jog","walk","walk","walk","jog","jog","walk","walk","walk","jog","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","jog","walk","jog","walk","walk","walk","walk","walk","jog","jog","jog","walk","walk","jog"];
 let activePlayer='coman';let activeProfile=profile;
 function drawTimeline(){let el=$('proTimeline');el.innerHTML='';(activePlayer==='kimmich'?kimmichProfile:profile.concat(Array(20).fill('recovery'))).forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+(v==='recovery'?'Designed recovery':labels[v]);el.appendChild(d)});let ke=$('kimmichTimeline');if(ke){ke.innerHTML='';kimmichProfile.forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+labels[v];ke.appendChild(d)})}}
 function selectPlayer(player){activePlayer=player;activeProfile=player==='kimmich'?kimmichProfile:profile;drawTimeline();$('startBtn').textContent=player==='kimmich'?'START KIMMICH SESSION':'START COMAN\'S SESSION';$('cue').textContent='Ready to begin';$('cueDetail').textContent=player==='kimmich'?'Follow Kimmich\'s recorded minute-level movement mix at your own controlled effort.':'Allow location access for live running statistics. Use a safe, open route.';}
