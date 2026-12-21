@@ -34,6 +34,8 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 .pro-promise{font-size:13px;line-height:1.4;color:#dcecff;font-weight:750;margin-top:15px;padding-top:12px;border-top:1px solid #ffffff25}
 .home-hero{position:relative;overflow:hidden;margin:8px 0 20px;padding:25px 19px 20px;border:1px solid #287fc2;border-radius:23px;background:radial-gradient(circle at 92% 8%,#1767a8 0,#12365d 27%,#0d1b2e 66%,#091321 100%);box-shadow:0 18px 38px #0006}.home-hero h1{font-size:clamp(30px,8vw,46px);line-height:.98;letter-spacing:-1.8px;margin:17px 0 11px;font-weight:1000}.home-hero h1 span{color:#62d7ff}.home-hero p{max-width:490px;color:#d0e1f4;font-size:13px;line-height:1.5;margin:0}.home-hero-foot{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.home-hero-foot span,.option-tags span{font-size:9px;letter-spacing:.7px;font-weight:900;padding:7px 8px;border-radius:7px;background:#ffffff12;border:1px solid #ffffff20;color:#bfe8ff}.home-heading{margin:3px 2px 10px}.home-options{display:grid;grid-template-columns:1fr;gap:11px}.home-option{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px #0003}.home-option.featured{border-color:#287fc2;background:linear-gradient(145deg,#15385a,#101c2d)}.option-top{display:flex;justify-content:space-between;align-items:center}.option-label{font-size:9px;letter-spacing:1.3px;font-weight:950;color:#83d8ff}.option-number{font-size:12px;color:#6f88a5;font-weight:900}.option-name{font-size:39px;line-height:.9;letter-spacing:-1.7px;font-weight:1000;margin:17px 0 8px}.option-name.compact{font-size:31px}.option-meta{font-size:11px;color:#9fb5ce;font-weight:750}.home-option p{font-size:12px;line-height:1.5;color:#c5d4e5;min-height:52px;margin:12px 0}.option-tags{display:flex;gap:6px;flex-wrap:wrap}.home-action{width:100%;margin-top:5px}.home-bottom{margin:12px 0}.home-report{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:#111d2e;border:1px solid #2a405a;border-radius:15px;padding:15px;color:#fff}.home-report b{display:block;font-size:12px;letter-spacing:.5px}.home-report small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.home-report>span:last-child{font-size:25px;color:#62d7ff}@media(min-width:560px){.home-options{grid-template-columns:repeat(2,minmax(0,1fr))}.home-option.featured{grid-column:span 2}.home-option.featured .option-name{font-size:48px}}.hidden{display:none!important}.footer{color:#71839b;font-size:10px;text-align:center;padding:16px 5px 25px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.clock{font-size:64px}}
+
+.player-status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:7px;font-size:9px;font-weight:950;letter-spacing:.8px;background:#102b25;color:#70e8b1;border:1px solid #24624e}.player-status.profile{background:#292313;color:#ffd27c;border-color:#6c5424}.player-status.locked{background:#1d2635;color:#b8c9df;border-color:#3a4b62}.player-card-head{display:flex;align-items:center;gap:13px;margin:10px 0}.player-monogram{width:66px;height:66px;flex:0 0 66px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#1b6ca6,#101d32);border:1px solid #3b9bdc;color:#fff;font-size:25px;font-weight:1000;letter-spacing:-1px}.player-card-head .option-name{margin:0;font-size:clamp(22px,6vw,30px)}.player-card-head .option-meta{margin-top:4px}.access-row{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #263750}.access-row:last-child{border-bottom:0}.access-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#17314a;color:#62d7ff;font-weight:950}.access-row strong{display:block;font-size:12px}.access-row small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:3px}
 </style>
 </head>
 <body>
@@ -141,22 +143,22 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 <div class="sectiontitle">PLAYER STORE</div>
 <div class="muted">Choose a player to explore their profile and available experience. A player profile is not automatically a playable match session: we only create movement sessions where suitable match-tracking data is available and verified.</div>
 <article class="home-option featured" style="margin-top:14px">
-<div class="option-top"><span class="option-label">INCLUDED FREE</span><span class="option-number">AVAILABLE NOW</span></div>
-<div class="option-name">KINGSLEY<br>COMAN</div>
-<div class="option-meta">Bayern Munich · Köln vs Bayern · 27 May 2023</div>
-<p>Minute-level movement session with spoken cues, GPS tracking and match reference statistics.</p>
+<div class="option-top"><span class="option-label">01 · YOUR FREE EXPERIENCE</span><span class="player-status">PLAYABLE NOW</span></div>
+<div class="player-card-head"><div class="player-monogram">KC</div><div><div class="option-name">KINGSLEY COMAN</div><div class="option-meta">Bayern Munich · 27 May 2023</div></div></div>
+<div class="option-meta">Köln 1–2 Bayern Munich · Bundesliga</div>
+<p>90-minute match-style session. The first 70 minutes follow the available minute-level match profile; the closing recovery section is designed by RUN LIKE A PRO.</p>
 <button class="primary" id="storeComanBtn">OPEN FREE COMAN SESSION</button>
 </article>
 <article class="home-option" style="margin-top:11px">
-<div class="option-top"><span class="option-label">PLAYER PROFILE</span><span class="option-number">PROFILE ONLY</span></div>
-<div class="option-name compact">NORDI MUKIELE</div>
+<div class="option-top"><span class="option-label">02 · PLAYER PROFILE</span><span class="player-status profile">PROFILE ONLY</span></div>
+<div class="player-card-head"><div class="player-monogram">NM</div><div><div class="option-name compact">NORDI MUKIELE</div><div class="option-meta">Sunderland · Defender</div></div></div>
 <div class="option-meta">Sunderland · Player statistics</div>
 <p>Explore the profile and published performance figures. A verified minute-by-minute movement session is not currently available.</p>
 <button class="secondary home-action" id="storeMukieleBtn">VIEW PLAYER PROFILE</button>
 </article>
 <article class="home-option" style="margin-top:11px">
-<div class="option-top"><span class="option-label">HISTORICAL LEGEND</span><span class="option-number">PROFILE ONLY</span></div>
-<div class="option-name compact">KEVIN PHILLIPS</div>
+<div class="option-top"><span class="option-label">03 · SUNDERLAND LEGEND</span><span class="player-status profile">HISTORICAL PROFILE</span></div>
+<div class="player-card-head"><div class="player-monogram">KP</div><div><div class="option-name compact">KEVIN PHILLIPS</div><div class="option-meta">Sunderland · 1997–2003</div></div></div>
 <div class="option-meta">Sunderland · 1997–2003</div>
 <p>Explore career achievements and historical scoring statistics. No GPS movement session is being claimed.</p>
 <button class="secondary home-action" id="storeKevinBtn">VIEW PLAYER PROFILE</button>
@@ -175,6 +177,14 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 <div class="option-meta">Three-player collection</div>
 <p>A discounted collection of three verified player experiences. Final pack contents and pricing may change.</p>
 </div>
+<div class="sectiontitle" style="margin-top:20px">HOW PLAYER ACCESS WORKS</div>
+<div class="home-option" style="margin-top:9px">
+<div class="access-row"><div class="access-icon">✓</div><div><strong>FREE EXPERIENCE</strong><small>One complete playable player session is included at no cost: Kingsley Coman.</small></div></div>
+<div class="access-row"><div class="access-icon">＋</div><div><strong>PRO+ MEMBERSHIP · £5.99 / MONTH (PROPOSED)</strong><small>Planned access to the full library of verified playable experiences while membership is active.</small></div></div>
+<div class="access-row"><div class="access-icon">◇</div><div><strong>ONE-OFF PLAYER PACKS</strong><small>Planned purchases for individual experiences or bundles, intended to remain yours after purchase.</small></div></div>
+</div>
+<div class="sectiontitle" style="margin-top:18px">PLAYER DATA STANDARD</div>
+<p class="muted">A player only receives a playable RUN LIKE A PRO session when suitable match movement data can be checked. A profile page, career statistics or public match report is not enough to recreate a real movement timeline. We will not label estimated or invented movement as real tracking.</p>
 <div class="notice">Player packs and purchases are not active in this prototype. Future paid experiences will only be offered when the relevant data and image/name rights have been checked.</div>
 </div>
 </section>
