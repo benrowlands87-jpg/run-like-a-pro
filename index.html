@@ -39,7 +39,7 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 <body>
 <header><div class="brand">RUN LIKE <span>A PRO</span></div><div style="display:flex;align-items:center;gap:7px"><button class="secondary" id="installBtn" style="padding:7px 9px;font-size:10px">INSTALL APP</button><div class="tag">COMAN + MUKIELE · PLAYER PROFILES</div></div></header>
 <div class="nav">
-<button class="active" data-tab="home">Home</button><button data-tab="session">Session</button><button data-tab="performance">Player stats</button><button data-tab="report">My report</button>
+<button class="active" data-tab="home">Home</button><button data-tab="session">Session</button><button data-tab="performance">Player stats</button><button data-tab="report">My report</button><button data-tab="players">Player store</button><button data-tab="premium">PRO+</button>
 </div>
 <section id="home">
 <div class="home-hero"><div class="pro-kicker">YOUR FOOTBALL FITNESS EXPERIENCE</div><h1>DON'T JUST WATCH THE LEGENDS.<br><span>RUN LIKE THEM.</span></h1><p>Train with a professional match-inspired session, explore player performance and track your own numbers.</p><div class="home-hero-foot"><span>90-MINUTE MATCH FORMAT</span><span>GPS · LIVE COACHING · STATS</span></div></div>
@@ -133,6 +133,61 @@ button.primary{width:100%;border:0;border-radius:13px;padding:15px;background:li
 <div class="sectiontitle" style="margin-top:18px">SPEED TRACE</div><svg id="speedChart" class="chart" viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0 100 H320" stroke="#34445b" fill="none"/><text x="12" y="60" fill="#9aabc1" font-size="11">Your speed data will appear here.</text></svg>
 <button class="secondary" style="width:100%;margin-top:12px" id="resetBtn">Reset this session</button>
 </div></section>
+<section id="players" class="hidden">
+<div class="panel">
+<div class="eyebrow">BUILD YOUR PLAYER COLLECTION</div>
+<div class="sectiontitle">PLAYER STORE</div>
+<div class="muted">Choose a player to explore their profile and available experience. A player profile is not automatically a playable match session: we only create movement sessions where suitable match-tracking data is available and verified.</div>
+<article class="home-option featured" style="margin-top:14px">
+<div class="option-top"><span class="option-label">INCLUDED FREE</span><span class="option-number">AVAILABLE NOW</span></div>
+<div class="option-name">KINGSLEY<br>COMAN</div>
+<div class="option-meta">Bayern Munich · Köln vs Bayern · 27 May 2023</div>
+<p>Minute-level movement session with spoken cues, GPS tracking and match reference statistics.</p>
+<button class="primary" id="storeComanBtn">OPEN FREE COMAN SESSION</button>
+</article>
+<article class="home-option" style="margin-top:11px">
+<div class="option-top"><span class="option-label">PLAYER PROFILE</span><span class="option-number">PROFILE ONLY</span></div>
+<div class="option-name compact">NORDI MUKIELE</div>
+<div class="option-meta">Sunderland · Player statistics</div>
+<p>Explore the profile and published performance figures. A verified minute-by-minute movement session is not currently available.</p>
+<button class="secondary home-action" id="storeMukieleBtn">VIEW PLAYER PROFILE</button>
+</article>
+<article class="home-option" style="margin-top:11px">
+<div class="option-top"><span class="option-label">HISTORICAL LEGEND</span><span class="option-number">PROFILE ONLY</span></div>
+<div class="option-name compact">KEVIN PHILLIPS</div>
+<div class="option-meta">Sunderland · 1997–2003</div>
+<p>Explore career achievements and historical scoring statistics. No GPS movement session is being claimed.</p>
+<button class="secondary home-action" id="storeKevinBtn">VIEW PLAYER PROFILE</button>
+</article>
+<div class="notice">Player packs and purchases are not active in this prototype. Future paid experiences will only be offered when the relevant data and image/name rights have been checked.</div>
+</div>
+</section>
+<section id="premium" class="hidden">
+<div class="panel">
+<div class="eyebrow">UNLOCK THE FULL EXPERIENCE</div>
+<div class="sectiontitle">RUN LIKE A PRO+</div>
+<div class="muted">One free player experience to get started. Upgrade when you want the complete player library and deeper performance insights.</div>
+<div class="home-option featured" style="margin-top:14px">
+<div class="option-label">MONTHLY MEMBERSHIP</div>
+<div class="option-name">£5.99<span style="font-size:15px;letter-spacing:0"> / MONTH</span></div>
+<p>Access to available premium player experiences, detailed performance reports and your training progress.</p>
+</div>
+<div class="home-option" style="margin-top:11px">
+<div class="option-label">ANNUAL MEMBERSHIP</div>
+<div class="option-name">£49.99<span style="font-size:15px;letter-spacing:0"> / YEAR</span></div>
+<p>One annual payment for full membership access. Equivalent to about £4.17 per month.</p>
+</div>
+<div class="sectiontitle" style="margin-top:17px">WHAT PRO+ IS PLANNED TO INCLUDE</div>
+<div class="grid">
+<div class="metric"><strong>ALL</strong><small>AVAILABLE PLAYER EXPERIENCES</small></div>
+<div class="metric"><strong>PRO</strong><small>DETAILED PERFORMANCE REPORTS</small></div>
+<div class="metric"><strong>HISTORY</strong><small>SESSION PROGRESS</small></div>
+<div class="metric"><strong>NEW</strong><small>PLAYER EXPERIENCES AS RELEASED</small></div>
+</div>
+<div class="notice">DEMO ONLY — subscriptions, player packs and payments are not connected. No purchase can be made from this screen. Prices are proposed launch prices, not an active offer.</div>
+<button class="secondary" style="width:100%;margin-top:12px" id="premiumBackBtn">BACK TO HOME</button>
+</div>
+</section>
 <div class="footer">RUN LIKE A PRO · Prototype · GPS readings are estimates and may vary with device, signal and conditions.<br>© 2026 RUN LIKE A PRO. All rights reserved to the original app code, design and text created for this project. Third-party names, statistics, datasets, photographs, logos and other materials remain subject to their respective rights.</div>
 <script>
 const profile = ["jog","jog","jog","run","jog","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","jog","run","jog","jog","jog","jog","walk","jog","jog","jog","walk","jog","jog","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","run","walk","jog","jog","run","jog","jog","jog","jog","jog"];
@@ -142,7 +197,7 @@ const $=id=>document.getElementById(id);
 function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
 function drawTimeline(){let el=$('proTimeline');profile.concat(Array(20).fill('recovery')).forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+(v==='recovery'?'Designed recovery':labels[v]);el.appendChild(d)})}
 drawTimeline();
-function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('homeStartBtn').onclick=()=>{showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');document.querySelectorAll('.home-action').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
+function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report','players','premium'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('homeStartBtn').onclick=()=>{showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');$('storeComanBtn').onclick=()=>showTab('session');$('storeMukieleBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('mukieleProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('storeKevinBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('kevinPhillipsProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('premiumBackBtn').onclick=()=>showTab('home');document.querySelectorAll('.home-action').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
 async function requestWakeLock(){if(!('wakeLock'in navigator)||document.visibilityState!=='visible')return;try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}catch(e){wakeLock=null}}
 async function releaseWakeLock(){if(wakeLock){try{await wakeLock.release()}catch(e){}wakeLock=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&active&&!paused)requestWakeLock()});
