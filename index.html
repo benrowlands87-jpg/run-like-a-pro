@@ -431,7 +431,11 @@ function setSessionMinutes(minutes){
  selectedSessionMinutes=Number(minutes);
  document.querySelectorAll('.duration-choice').forEach(b=>b.classList.toggle('selected',Number(b.dataset.minutes)===selectedSessionMinutes));
  $('sessionLengthLabel').textContent=selectedSessionMinutes+'-minute session';
- $('durationDataNote').textContent='Uses the opening '+selectedSessionMinutes+' minutes of the selected player\'s recorded match data. The match data is not compressed.';
+ const matchData=activePlayer==='kimmich'?kimmichProfile:activePlayer==='wirtz'?wirtzProfile:profile;
+ const playerName=activePlayer==='kimmich'?'Kimmich':activePlayer==='wirtz'?'Wirtz':'Coman';
+ const availableMinutes=Math.min(selectedSessionMinutes,matchData.length);
+ const recoveryMinutes=Math.max(0,selectedSessionMinutes-matchData.length);
+ $('durationDataNote').textContent=recoveryMinutes>0?'Uses '+availableMinutes+' available minutes of '+playerName+'\'s match profile. The remaining '+recoveryMinutes+' minutes are recovery; no movement data is invented.':'Uses the opening '+selectedSessionMinutes+' minutes of '+playerName+'\'s match profile, at its original pace. The data is not compressed.';
  $('minuteLabel').textContent='Ready when you are';
  $('bar').style.width='0%';
  updateCue();
