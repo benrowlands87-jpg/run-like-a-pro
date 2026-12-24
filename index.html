@@ -51,6 +51,26 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 .how-it-works{padding:15px 16px}.how-step{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-top:1px solid #263750}.how-step>span{font-size:11px;font-weight:950;color:#62d7ff;background:#15324c;border-radius:8px;padding:7px 8px}.how-step strong{display:block;font-size:12px}.how-step small{display:block;color:#9aabc1;font-size:11px;line-height:1.4;margin-top:3px}.how-note{font-size:10px;line-height:1.5;color:#a9c5df;background:#0c1928;border-radius:9px;padding:10px;margin-top:5px}
 
 .account-panel{max-width:520px;margin:20px auto}.account-panel .sectiontitle{font-size:22px}.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.account-actions button{margin:0}.account-note{margin-top:14px;padding:12px;border:1px solid #35516d;background:#0c1928;border-radius:11px;color:#b9cce1;font-size:11px;line-height:1.5}
+
+/* Compact homepage and selectable match-data run lengths */
+.home-hero{padding:18px 17px 16px;margin:8px 0 12px;border-radius:18px;box-shadow:none}
+.home-hero .hero-overline{margin-top:0;font-size:9px;letter-spacing:1.1px}
+.home-hero h1{font-size:clamp(30px,8vw,40px);margin:8px 0 9px;letter-spacing:-1.5px}
+.home-hero p{font-size:12px;line-height:1.45;max-width:520px}
+.home-hero-foot{margin-top:12px;gap:6px}
+.home-hero-foot span{font-size:8px;padding:6px 7px}
+.how-it-works{padding:13px 15px;border-radius:15px;box-shadow:none}
+.how-it-works .sectiontitle{font-size:15px;margin-bottom:0}
+.how-it-works .how-note{margin-top:10px;padding:9px 10px;font-size:11px;line-height:1.4}
+.duration-picker{margin:12px 0 14px;padding:12px;background:#0d1b2b;border:1px solid #263f5b;border-radius:13px}
+.duration-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.duration-heading strong{font-size:12px;color:#f5f8ff}
+.duration-heading span{font-size:9px;color:var(--muted)}
+.duration-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.duration-choice{min-width:0;padding:10px 3px;border-radius:9px;border:1px solid #36516f;background:#142238;color:#c8d8e9;font-size:11px;font-weight:850}
+.duration-choice.selected{background:#167fc6;border-color:#62caff;color:#fff;box-shadow:0 0 0 1px #62caff33}
+.duration-picker .muted{font-size:10px;line-height:1.4;margin-top:9px}
+@media(max-width:360px){.duration-options{gap:4px}.duration-choice{font-size:10px;padding:9px 1px}.duration-heading span{font-size:8px}}
 </style>
 </head>
 <body>
@@ -60,16 +80,16 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 </div>
 <section id="home">
 <div class="home-hero">
- <div class="home-hero-top"><span class="pro-kicker">FOOTBALL-INSPIRED RUNNING</span><span class="live-chip"><i></i> 03 PLAYABLE EXPERIENCES</span></div>
- <div class="home-hero-copy"><div class="hero-overline">YOUR RUN, INSPIRED BY THE PROFESSIONALS</div><h1>RUN LIKE A <span>PRO.</span></h1><p>Follow a professional player's real match running data. Receive prompts telling you when to move, when to pick up your pace and when to slow down, recreating the rhythm of their performance.</p></div>
- <div class="home-hero-foot"><span>REAL MATCH MOVEMENT</span><span>LIVE GPS TRACKING</span><span>VOICE COACHING</span></div>
+ <div class="hero-overline">YOUR RUN, INSPIRED BY THE PROFESSIONALS</div>
+ <h1>RUN LIKE A <span>PRO.</span></h1>
+ <p>Choose a professional player and a real match. Follow prompts based on their recorded running activity, while GPS tracks your own distance, speed and sprints.</p>
+ <div class="home-hero-foot"><span>REAL MATCH DATA</span><span>VOICE PROMPTS</span><span>GPS TRACKING</span></div>
 </div>
-<div class="panel how-it-works" style="margin:0 0 20px">
- <div class="eyebrow">HOW IT WORKS</div><div class="sectiontitle" style="margin-top:5px">Three simple steps</div>
- <div class="how-step"><span>01</span><div><strong>Choose your player</strong><small>Pick the professional footballer you want to emulate.</small></div></div>
- <div class="how-step"><span>02</span><div><strong>Choose their match</strong><small>Select the real match performance you want to follow.</small></div></div>
- <div class="how-step"><span>03</span><div><strong>Start running</strong><small>Get told when to walk, jog, run and sprint — all at your own pace.</small></div></div>
- <div class="how-note"><strong>Run at your own pace.</strong> You don't have to run like a professional to experience their game. Jog, run or sprint at a pace that works for you.</div>
+<div class="panel how-it-works" style="margin:0 0 18px">
+ <div class="eyebrow">HOW IT WORKS</div>
+ <div class="sectiontitle" style="margin-top:5px">Choose a player. Choose a match. Start running.</div>
+ <p class="muted" style="margin:7px 0 0">The app tells you when to walk, jog or pick up your pace, using the selected player's real match running data.</p>
+ <div class="how-note"><strong>Run at your own pace.</strong> You don't have to run like a professional. Jog, run or sprint at a pace that works for you.</div>
 </div>
 
 <div class="home-section-head"><div><div class="eyebrow">FEATURED PLAYER EXPERIENCES</div><div class="sectiontitle">Choose your player</div></div><span class="section-count">MATCH-BASED EXPERIENCES</span></div>
@@ -124,7 +144,17 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 <div class="row"><div class="eyebrow">MATCH CLOCK</div><div class="pill" id="gpsState">GPS not started</div></div>
 <div class="clock" id="clock">00:00</div>
 <div class="row"><div class="muted" id="sessionLengthLabel">90-minute session</div><div class="muted" id="minuteLabel">Ready when you are</div></div>
-
+<div class="duration-picker">
+ <div class="duration-heading"><strong>Choose your run length</strong><span>Use part or all of the match</span></div>
+ <div class="duration-options" role="group" aria-label="Run duration">
+  <button type="button" class="duration-choice" data-minutes="15">15 min</button>
+  <button type="button" class="duration-choice" data-minutes="30">30 min</button>
+  <button type="button" class="duration-choice" data-minutes="45">45 min</button>
+  <button type="button" class="duration-choice" data-minutes="60">60 min</button>
+  <button type="button" class="duration-choice selected" data-minutes="90">90 min</button>
+ </div>
+ <div class="muted" id="durationDataNote">Uses the opening 90 minutes of the selected player's recorded match data. The match data is not compressed.</div>
+</div>
 <div class="progress"><div id="bar"></div></div>
 <div class="eyebrow">NEXT MOVEMENT CUE</div><div class="coach" id="cue">Ready to begin</div>
 <div class="muted" id="cueDetail">Allow location access for live running statistics. Use a safe, open route.</div>
@@ -393,15 +423,26 @@ header{padding:20px 2px 14px}.brand{font-size:16px;letter-spacing:2px}.tag{font-
 const profile = ["jog","jog","jog","run","jog","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","jog","run","jog","jog","jog","jog","walk","jog","jog","jog","walk","jog","jog","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","jog","jog","run","jog","run","jog","jog","jog","jog","jog","jog","jog","jog","run","walk","jog","jog","run","jog","jog","jog","jog","jog"];
 const labels={jog:"JOG",run:"CONTROLLED RUN",walk:"WALK / RECOVER",recovery:"RECOVERY"};
 let elapsed=0, timer=null, watch=null, wakeLock=null, lastPos=null, totalM=0, maxKmh=0, sprintM=0, highM=0, bouts=0, inSprint=false, lastSpeed=0, accelCount=0,decelCount=0, speeds=[], active=false, paused=false;
-const SESSION_DURATION=90*60;
+let selectedSessionMinutes=90;
 const $=id=>document.getElementById(id);
-function sessionDuration(){return SESSION_DURATION}
+function sessionDuration(){return selectedSessionMinutes*60}
+function setSessionMinutes(minutes){
+ if(active)return;
+ selectedSessionMinutes=Number(minutes);
+ document.querySelectorAll('.duration-choice').forEach(b=>b.classList.toggle('selected',Number(b.dataset.minutes)===selectedSessionMinutes));
+ $('sessionLengthLabel').textContent=selectedSessionMinutes+'-minute session';
+ $('durationDataNote').textContent='Uses the opening '+selectedSessionMinutes+' minutes of the selected player\'s recorded match data. The match data is not compressed.';
+ $('minuteLabel').textContent='Ready when you are';
+ $('bar').style.width='0%';
+ updateCue();
+}
+document.querySelectorAll('.duration-choice').forEach(b=>b.addEventListener('click',()=>setSessionMinutes(b.dataset.minutes)));
 function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
 const kimmichProfile=["jog","walk","jog","jog","walk","jog","jog","walk","walk","jog","jog","jog","walk","walk","walk","walk","jog","jog","jog","jog","jog","walk","walk","walk","walk","walk","jog","walk","jog","walk","jog","walk","walk","walk","walk","jog","walk","jog","jog","walk","walk","jog","jog","walk","walk","walk","walk","jog","walk","jog","jog","jog","walk","walk","walk","jog","walk","walk","walk","jog","jog","walk","walk","walk","jog","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","jog","walk","jog","walk","walk","walk","walk","walk","jog","jog","jog","walk","walk","jog"];
 const wirtzProfile=["jog","walk","walk","run","walk","jog","walk","walk","jog","walk","jog","walk","jog","walk","walk","walk","walk","walk","walk","walk","walk","walk","walk","jog","walk","walk","walk","walk","jog","walk","walk","walk","jog","walk","walk","jog","walk","jog","jog","jog","walk","jog","walk","walk","jog","jog","walk","walk","walk","walk","walk","walk","jog","jog","walk","walk","walk","walk","walk","walk","walk","walk","jog","walk","walk","jog","walk","walk","walk","walk","walk","walk","jog","walk","walk","walk","walk","walk","walk","jog","jog","walk","jog","jog","walk","walk","walk","walk","walk","walk"];
 let activePlayer=null;let activeProfile=profile;
 function drawTimeline(){let el=$('proTimeline');el.innerHTML='';let data=activePlayer==='kimmich'?kimmichProfile:activePlayer==='wirtz'?wirtzProfile:profile;data.forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+labels[v];el.appendChild(d)});let ke=$('kimmichTimeline');if(ke){ke.innerHTML='';kimmichProfile.forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+labels[v];ke.appendChild(d)})}let we=$('wirtzTimeline');if(we){we.innerHTML='';wirtzProfile.forEach((v,i)=>{let d=document.createElement('div');d.className='minute '+v;d.title=(i+1)+': '+labels[v];we.appendChild(d)})}}
-function selectPlayer(player){activePlayer=player;activeProfile=player==='kimmich'?kimmichProfile:player==='wirtz'?wirtzProfile:profile;drawTimeline();$('startBtn').disabled=false;$('startBtn').textContent='START '+(player==='kimmich'?'KIMMICH':player==='wirtz'?'WIRTZ':'COMAN')+' SESSION';$('cue').textContent='Ready to begin';$('cueDetail').textContent=player==='kimmich'?'Follow Kimmich\'s recorded minute-level movement mix at your own controlled effort.':player==='wirtz'?'Follow Wirtz\'s recorded minute-level movement mix at your own controlled effort.':'Follow Coman\'s available match movement profile at your own controlled effort.';$('sessionChoiceStatus').textContent=(player==='kimmich'?'Joshua Kimmich':player==='wirtz'?'Florian Wirtz':'Kingsley Coman')+' selected. Your session is ready when you are.';$('chooseComan').classList.toggle('active',player==='coman');$('chooseKimmich').classList.toggle('active',player==='kimmich');$('chooseWirtz').classList.toggle('active',player==='wirtz');}
+function selectPlayer(player){activePlayer=player;activeProfile=player==='kimmich'?kimmichProfile:player==='wirtz'?wirtzProfile:profile;drawTimeline();$('startBtn').disabled=false;$('startBtn').textContent='START '+(player==='kimmich'?'KIMMICH':player==='wirtz'?'WIRTZ':'COMAN')+' SESSION';$('cue').textContent='Ready to begin';$('cueDetail').textContent=player==='kimmich'?'Follow Kimmich\'s recorded minute-level running activity at your own controlled effort.':player==='wirtz'?'Follow Wirtz\'s recorded minute-level running activity at your own controlled effort.':'Follow Coman\'s available match running activity at your own controlled effort.';$('sessionChoiceStatus').textContent=(player==='kimmich'?'Joshua Kimmich':player==='wirtz'?'Florian Wirtz':'Kingsley Coman')+' selected. Your session is ready when you are.';setSessionMinutes(selectedSessionMinutes);$('chooseComan').classList.toggle('active',player==='coman');$('chooseKimmich').classList.toggle('active',player==='kimmich');$('chooseWirtz').classList.toggle('active',player==='wirtz');}
 $('chooseComan').onclick=()=>selectPlayer('coman');$('chooseKimmich').onclick=()=>selectPlayer('kimmich');$('chooseWirtz').onclick=()=>selectPlayer('wirtz');
 function showTab(tab){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));['home','session','performance','report','players','premium','position','myplayer','account'].forEach(t=>$(t).classList.toggle('hidden',t!==tab));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('accountBtn').onclick=()=>showTab('account');$('accountBackBtn').onclick=()=>showTab('home');$('accountLoginBtn').onclick=()=>{$('accountStatus').textContent='Sign-in is not connected yet. Your running history remains available in My progress on this device.'};$('accountRegisterBtn').onclick=()=>{$('accountStatus').textContent='Registration is not connected yet. We will enable it once secure account storage and sign-in are configured.'};$('homeStartBtn').onclick=()=>{selectPlayer('wirtz');showTab('session')};$('weeklyPlayerBtn').onclick=()=>showTab('players');$('homeKimmichBtn').onclick=()=>{selectPlayer('kimmich');showTab('session');$('startBtn').click()};$('storeKimmichBtn').onclick=()=>{selectPlayer('kimmich');showTab('session');$('startBtn').click()};$('storeWirtzBtn').onclick=()=>{selectPlayer('wirtz');showTab('session');$('startBtn').click()};$('homeReportBtn').onclick=()=>showTab('report');$('homeBrowsePlayersBtn').onclick=()=>showTab('players');$('homeMonetisationBtn').onclick=()=>showTab('premium');$('storeComanBtn').onclick=()=>{selectPlayer('coman');showTab('session')};$('storeMukieleBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('mukieleProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('storeKevinBtn').onclick=()=>{showTab('performance');setTimeout(()=>$('kevinPhillipsProfile').scrollIntoView({behavior:'smooth',block:'start'}),100)};$('premiumBackBtn').onclick=()=>showTab('home');document.querySelectorAll('.home-action[data-profile]').forEach(b=>b.onclick=()=>{showTab('performance');setTimeout(()=>$(b.dataset.profile).scrollIntoView({behavior:'smooth',block:'start'}),100)});
 
@@ -427,14 +468,14 @@ const MUSIC_MODE_KEY='rlap_music_mode_v1';
 function musicModeEnabled(){return localStorage.getItem(MUSIC_MODE_KEY)!=='off'}
 function setMusicMode(){const el=$('musicMode');if(el){el.checked=musicModeEnabled();el.addEventListener('change',()=>localStorage.setItem(MUSIC_MODE_KEY,el.checked?'on':'off'))}}
 function movementAt(minute){const data=activePlayer==='kimmich'?kimmichProfile:activePlayer==='wirtz'?wirtzProfile:profile;return minute<data.length?data[minute]:'recovery'}
-function updateCue(){let m=Math.floor(elapsed/60),hasData=m<90;let v=hasData?movementAt(m):'recovery';let cue=hasData?labels[v]:'COOLDOWN / RECOVERY';$('cue').textContent=cue;let total=90;$('minuteLabel').textContent='Minute '+Math.min(m+1,total)+' of '+total;let who=activePlayer==='kimmich'?'Kimmich':activePlayer==='wirtz'?'Wirtz':'Coman';$('cueDetail').textContent=m<90?'Follow '+who+'\'s recorded minute-level movement mix at a controlled effort. This is not exact second-by-second coaching.':'Ease down, walk comfortably and focus on recovery. This final segment is designed by the app.'}
+function updateCue(){let m=Math.floor(elapsed/60),hasData=m<selectedSessionMinutes;let v=hasData?movementAt(m):'recovery';let cue=hasData?labels[v]:'COOLDOWN / RECOVERY';$('cue').textContent=cue;$('minuteLabel').textContent='Minute '+Math.min(m+1,selectedSessionMinutes)+' of '+selectedSessionMinutes;let who=activePlayer==='kimmich'?'Kimmich':activePlayer==='wirtz'?'Wirtz':'Coman';$('cueDetail').textContent=m<selectedSessionMinutes?'Follow '+who+'\'s recorded minute-level running activity at a controlled effort. This is not exact second-by-second coaching.':'Ease down, walk comfortably and focus on recovery.'}
 function render(){ $('clock').textContent=fmt(elapsed);$('bar').style.width=Math.min(100,elapsed/sessionDuration()*100)+'%';updateCue();$('distance').textContent=(totalM/1000).toFixed(2)+' km';$('speed').textContent=(lastSpeed).toFixed(1);$('maxSpeed').textContent=maxKmh.toFixed(1);$('sprintDistance').textContent=Math.round(sprintM)+' m';$('sprints').textContent=bouts;$('highDistance').textContent=Math.round(highM)+' m';}
 function startClock(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(active&&!paused){elapsed++;if(elapsed%60===0){updateCue();let m=Math.floor(elapsed/60)-1;let v=movementAt(m),previous=movementAt(m-1);if(!musicModeEnabled()||v!==previous){speak(v==='run'?'Increase to a controlled run.':v==='walk'?'Walk and recover.':v==='jog'?'Settle into a comfortable jog.':'Ease down and recover.')}}if(elapsed>=sessionDuration()){finishSession();return}}render();},1000)}
 function gpsStart(){if(!navigator.geolocation){$('gpsState').textContent='GPS unavailable';return} $('gpsState').textContent='Requesting location…';watch=navigator.geolocation.watchPosition(pos=>{const c=pos.coords;let kmh=c.speed!=null&&c.speed>=0?c.speed*3.6:0;if(lastPos && active && !paused){let dt=(pos.timestamp-lastPos.t)/1000;let d=haversine(lastPos.lat,lastPos.lon,c.latitude,c.longitude);if(dt>0&&dt<15&&d<100){totalM+=d;if(kmh>=19.8)highM+=d;if(kmh>=25){sprintM+=d;if(!inSprint){bouts++;inSprint=true}}else inSprint=false;if(kmh-lastSpeed>2.5)accelCount++;if(lastSpeed-kmh>2.5)decelCount++}}lastPos={lat:c.latitude,lon:c.longitude,t:pos.timestamp};lastSpeed=kmh;maxKmh=Math.max(maxKmh,kmh);if(speeds.length<1200)speeds.push(kmh);$('gpsState').textContent='GPS active';render();},e=>{$('gpsState').textContent=e.code===1?'Location permission denied':'GPS signal unavailable';$('cueDetail').textContent='Session clock can still run, but live distance and speed require location permission.';},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})}
 function haversine(a,b,c,d){const R=6371000,rad=x=>x*Math.PI/180;let x=rad(c-a),y=rad(d-b);let z=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(z))}
 $('startBtn').onclick=()=>{if(active)return;active=true;paused=false;requestWakeLock();gpsStart();startClock();$('startBtn').textContent='SESSION RUNNING';speak('RUN LIKE A PRO. '+(activePlayer==='kimmich'?'Joshua Kimmich':activePlayer==='wirtz'?'Florian Wirtz':'Kingsley Coman')+' session started. Begin with a comfortable jog.');};
 $('pauseBtn').onclick=()=>{if(!active)return;paused=!paused;$('pauseBtn').textContent=paused?'Resume':'Pause';if(paused){releaseWakeLock();if(window.speechSynthesis)window.speechSynthesis.pause()}else{requestWakeLock();if(window.speechSynthesis)window.speechSynthesis.resume()}};
-function finishSession(){if(!active)return;active=false;paused=false;releaseWakeLock();if(timer)clearInterval(timer);timer=null;if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;if(window.speechSynthesis)window.speechSynthesis.cancel();$('startBtn').textContent='SESSION FINISHED';$('gpsState').textContent=elapsed>=sessionDuration()?'90-minute session complete':'Session finished';makeReport();saveCompletedSession()} $('stopBtn').onclick=finishSession;
+function finishSession(){if(!active)return;active=false;paused=false;releaseWakeLock();if(timer)clearInterval(timer);timer=null;if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;if(window.speechSynthesis)window.speechSynthesis.cancel();$('startBtn').textContent='SESSION FINISHED';$('gpsState').textContent=elapsed>=sessionDuration()?selectedSessionMinutes+'-minute session complete':'Session finished';makeReport();saveCompletedSession()} $('stopBtn').onclick=finishSession;
 $('voiceBtn').onclick=()=>speak('Voice test. RUN LIKE A PRO. Keep a steady pace and stay in control.');
 function makeReport(){$('rDistance').textContent=(totalM/1000).toFixed(2)+' km';$('rTop').textContent=maxKmh.toFixed(1);$('rSprint').textContent=Math.round(sprintM)+' m';$('rBouts').textContent=bouts;$('rHigh').textContent=Math.round(highM)+' m';$('rDuration').textContent=fmt(elapsed);let svg=$('speedChart');svg.innerHTML='<path d="M0 100 H320" stroke="#34445b" fill="none"/>';if(speeds.length>1){let max=Math.max(5,...speeds);let pts=speeds.map((v,i)=>`${i/(speeds.length-1)*320},${105-v/max*95}`).join(' ');svg.innerHTML+=`<polyline points="${pts}" fill="none" stroke="#39a5ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`}}
 $('resetBtn').onclick=()=>{releaseWakeLock();elapsed=0;totalM=0;maxKmh=0;sprintM=0;highM=0;bouts=0;lastSpeed=0;lastPos=null;inSprint=false;speeds=[];active=false;paused=false;if(timer)clearInterval(timer);if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;$('startBtn').textContent='START SESSION & ENABLE GPS';$('gpsState').textContent='GPS not started';render();makeReport()};
